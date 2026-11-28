@@ -138,7 +138,8 @@ export class ExploreController extends Component {
         const inv = SaveManager.data.inventory;
         if (poi.type === 'rescue' && poi.payload && typeof poi.payload.heroId === 'string') {
             SaveManager.rescueHero(poi.payload.heroId, ConfigDB.db.heroes.rosterCap);
-            this._say(`救出了伙伴`);
+            const hero = ConfigDB.hero(poi.payload.heroId);
+            this._say(hero ? `救出了 ${hero.shortName}！可以开始守关` : '救出了伙伴！可以开始守关');
         } else if (poi.type === 'material') {
             const kind = poi.payload && String(poi.payload.item);
             const amount = (poi.payload && Number(poi.payload.amount)) || 8;
@@ -178,7 +179,12 @@ export class ExploreController extends Component {
         if (!this._quest || !map) return;
         const done = (t: string) => map.pois.filter((p) => p.type === t && SaveManager.isPoiDone(stage!.id, p.id)).length;
         const need = (t: string) => map.pois.filter((p) => p.type === t).length;
-        this._quest.string = `救人 ${done('rescue')}/${Math.max(1, need('rescue'))}   材料 ${done('material')}/${Math.max(1, need('material'))}\n线索 ${done('clue')}/${Math.max(1, need('clue'))}   宝物 ${done('treasure')}/${Math.max(1, need('treasure'))}`;
+        const rescued = done('rescue');
+        const needRescue = Math.max(1, need('rescue'));
+        this._quest.string =
+            `救人 ${rescued}/${needRescue}   材料 ${done('material')}/${Math.max(1, need('material'))}\n` +
+            `线索 ${done('clue')}/${Math.max(1, need('clue'))}   宝物 ${done('treasure')}/${Math.max(1, need('treasure'))}` +
+            (rescued >= needRescue ? '\n已可开始守关 →' : '');
     }
 
     private _tryCastle(): void {

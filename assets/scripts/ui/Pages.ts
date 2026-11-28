@@ -94,17 +94,15 @@ function hatchEgg(): void {
 
 async function buildQuestOverlay(canvas: Node): Promise<void> {
     addPanel(canvas, 'Card', 680, 820, 0, 40, WOOD, GOLD);
-    addLabel(canvas, 'Title', '今日任务', 36, GOLD, 0, 420, 600, 50, true);
-    const lines = [
-        '采集任意材料  3 次',
-        '救出一位伙伴',
-        '在雾谷完成一次守关',
-        '获得瞳翼线索',
-        '返回家园领取奖励',
-    ];
+    addLabel(canvas, 'Title', '第一章任务', 36, GOLD, 0, 420, 600, 50, true);
+    const stage = ConfigDB.stage(GameFlow.currentStageId) || ConfigDB.stageByIndex(1);
+    const lines = stage
+        ? stage.quests.map((q) => q.desc)
+        : ['采集材料', '救出伙伴', '完成守关', '取得线索'];
     lines.forEach((t, i) => {
         addLabel(canvas, `q${i}`, `${i + 1}.  ${t}`, 22, PAPER, 0, 300 - i * 70, 620, 40, false);
     });
+    addLabel(canvas, 'Tip', '流程：首页开始冒险 → 地图采集救人 → 守关 → 结算奖励', 18, GOLD, 0, -280, 620, 48, false);
 }
 
 async function buildAchieveOverlay(canvas: Node): Promise<void> {
@@ -184,11 +182,26 @@ export async function buildResult(canvas: Node): Promise<void> {
         lines.forEach((t, i) => addLabel(canvas, `r${i}`, t, 22, GOLD, 0, 140 - i * 42, 560, 36, false));
     }
     if (win) {
+        const stages = ConfigDB.db.stages.stages;
+        const idx = stages.findIndex((s) => s.id === GameFlow.currentStageId);
+        const next = idx >= 0 ? stages[idx + 1] : undefined;
         addTextButton(canvas, 'Home', '返回首页', 360, 80, 0, -280, () => GameFlow.openHome());
-        addLabel(canvas, 'Hint', '下一座岛已可在首页左右滑动查看', 18, PAPER, 0, -360, 560, 28, false);
+        addLabel(
+            canvas,
+            'Hint',
+            next ? `已解锁下一章：${next.name}（首页左右滑动）` : '全部岛屿已通关，风又干净了',
+            18,
+            PAPER,
+            0,
+            -360,
+            560,
+            28,
+            false,
+        );
     } else {
         addTextButton(canvas, 'Again', '回冒险地图', 360, 80, 0, -240, () => GameFlow.startExplore());
         addTextButton(canvas, 'Home', '返回首页', 360, 80, 0, -340, () => GameFlow.openHome(), new Color(92, 56, 32, 255));
+        addLabel(canvas, 'Hint', '可继续采集材料，去首页锻造后再闯', 18, PAPER, 0, -420, 560, 28, false);
     }
 }
 

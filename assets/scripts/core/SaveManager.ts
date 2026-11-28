@@ -53,7 +53,8 @@ function emptySave(): SaveData {
         exp: 0,
         roster: [],
         reserve: [],
-        inventory: { wood: 0, ore: 0, herb: 0, gold: 0, gems: 0, treasures: 0, shards: {} },
+        // 第一章开局给一点底子，商店/锻造/守关都能马上用
+        inventory: { wood: 12, ore: 8, herb: 4, gold: 120, gems: 3, treasures: 0, shards: {} },
         clues: [],
         maps: {},
         meta: { outfits: [], equipmentLevel: 0, pets: [], mapLight: {}, selectedSpirit: '', eggProgress: 12 },
