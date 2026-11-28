@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "requireSameId": true,
+  "requireSameStar": true,
+  "starSequence": [1, 2, 3, 4],
+  "maxStar": 4,
+  "maxFieldUnits": 12,
+  "keepSameIdWeight": 0.7,
+  "randomKindWeight": 0.3,
+  "superEvolveChance": 0.08,
+  "superStarBonus": 1,
+  "resultLandsOnDropCell": true,
+  "randomPool": [
+    "hero_tuantuan",
+    "hero_dun",
+    "hero_gugu",
+    "hero_bengbeng",
+    "hero_wengweng",
+    "hero_dada"
+  ],
+  "rules": [
+    { "fromStar": 1, "toStar": 2 },
+    { "fromStar": 2, "toStar": 3 },
+    { "fromStar": 3, "toStar": 4 }
+  ],
+  "forbidden": ["different_id", "different_star", "boss_unit"]
+}

@@ -1,0 +1,167 @@
+{
+  "version": "2.0",
+  "encounters": [
+    {
+      "id": "enc_castle_s1",
+      "stageId": "stage_01_fog_valley",
+      "type": "castle",
+      "waves": [
+        { "index": 1, "interval": 1.4, "goldReward": 20, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 4, "spawnDelay": 0.7 }] },
+        { "index": 2, "interval": 1.3, "goldReward": 22, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 6, "spawnDelay": 0.6 }] },
+        { "index": 3, "interval": 1.2, "goldReward": 24, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 8, "spawnDelay": 0.55 }] },
+        { "index": 4, "interval": 1.2, "goldReward": 28, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 5, "spawnDelay": 0.5 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.2 }] },
+        { "index": 5, "interval": 1.1, "goldReward": 30, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 8, "spawnDelay": 0.5 }] },
+        { "index": 6, "interval": 1.1, "goldReward": 32, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 10, "spawnDelay": 0.45 }] },
+        { "index": 7, "interval": 1.0, "goldReward": 34, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 6, "spawnDelay": 0.45 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.0 }] },
+        { "index": 8, "interval": 1.0, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 10, "spawnDelay": 0.4 }] },
+        { "index": 9, "interval": 0.95, "goldReward": 38, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 8, "spawnDelay": 0.4 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.8 }] },
+        { "index": 10, "interval": 0.9, "goldReward": 40, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 12, "spawnDelay": 0.35 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.6 }] }
+      ]
+    },
+    {
+      "id": "enc_boss_s1",
+      "stageId": "stage_01_fog_valley",
+      "type": "boss",
+      "waves": [
+        { "index": 1, "interval": 1.2, "goldReward": 20, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 6, "spawnDelay": 0.5 }] },
+        { "index": 2, "interval": 1.0, "goldReward": 28, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 8, "spawnDelay": 0.45 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.0 }] },
+        { "index": 3, "interval": 0.8, "goldReward": 40, "isBoss": true, "groups": [{ "enemyId": "enemy_spike_hunter", "count": 1, "spawnDelay": 0.2 }, { "enemyId": "enemy_spike", "count": 6, "spawnDelay": 0.6 }] }
+      ]
+    },
+    {
+      "id": "enc_castle_s2",
+      "stageId": "stage_02_wind_corridor",
+      "type": "castle",
+      "waves": [
+        { "index": 1, "interval": 1.4, "goldReward": 20, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 4, "spawnDelay": 0.7 }] },
+        { "index": 2, "interval": 1.3, "goldReward": 22, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 6, "spawnDelay": 0.6 }] },
+        { "index": 3, "interval": 1.2, "goldReward": 24, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 4, "spawnDelay": 0.5 }, { "enemyId": "enemy_shell", "count": 4, "spawnDelay": 0.6 }] },
+        { "index": 4, "interval": 1.2, "goldReward": 28, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 5, "spawnDelay": 0.5 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.2 }] },
+        { "index": 5, "interval": 1.1, "goldReward": 30, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 8, "spawnDelay": 0.5 }] },
+        { "index": 6, "interval": 1.1, "goldReward": 32, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 6, "spawnDelay": 0.4 }, { "enemyId": "enemy_shell", "count": 6, "spawnDelay": 0.5 }] },
+        { "index": 7, "interval": 1.0, "goldReward": 34, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 6, "spawnDelay": 0.45 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.0 }] },
+        { "index": 8, "interval": 1.0, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 10, "spawnDelay": 0.4 }] },
+        { "index": 9, "interval": 0.95, "goldReward": 38, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 8, "spawnDelay": 0.4 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.8 }] },
+        { "index": 10, "interval": 0.9, "goldReward": 40, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 10, "spawnDelay": 0.35 }, { "enemyId": "enemy_elite_guard", "count": 2, "spawnDelay": 0.6 }] }
+      ]
+    },
+    {
+      "id": "enc_boss_s2",
+      "stageId": "stage_02_wind_corridor",
+      "type": "boss",
+      "waves": [
+        { "index": 1, "interval": 1.2, "goldReward": 22, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 6, "spawnDelay": 0.5 }] },
+        { "index": 2, "interval": 1.0, "goldReward": 30, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 8, "spawnDelay": 0.45 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.0 }] },
+        { "index": 3, "interval": 0.8, "goldReward": 40, "isBoss": true, "groups": [{ "enemyId": "enemy_shell_colossus", "count": 1, "spawnDelay": 0.2 }, { "enemyId": "enemy_shell", "count": 5, "spawnDelay": 0.7 }] }
+      ]
+    },
+    {
+      "id": "enc_castle_s3",
+      "stageId": "stage_03_spore_woods",
+      "type": "castle",
+      "waves": [
+        { "index": 1, "interval": 1.3, "goldReward": 22, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 5, "spawnDelay": 0.6 }] },
+        { "index": 2, "interval": 1.2, "goldReward": 24, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 7, "spawnDelay": 0.55 }] },
+        { "index": 3, "interval": 1.2, "goldReward": 26, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 4, "spawnDelay": 0.5 }, { "enemyId": "enemy_squirrel", "count": 4, "spawnDelay": 0.55 }] },
+        { "index": 4, "interval": 1.1, "goldReward": 30, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 6, "spawnDelay": 0.5 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.1 }] },
+        { "index": 5, "interval": 1.1, "goldReward": 32, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 9, "spawnDelay": 0.45 }] },
+        { "index": 6, "interval": 1.0, "goldReward": 34, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 8, "spawnDelay": 0.4 }, { "enemyId": "enemy_spike", "count": 4, "spawnDelay": 0.5 }] },
+        { "index": 7, "interval": 1.0, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 6, "spawnDelay": 0.4 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.9 }] },
+        { "index": 8, "interval": 0.95, "goldReward": 38, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 10, "spawnDelay": 0.4 }] },
+        { "index": 9, "interval": 0.9, "goldReward": 40, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 8, "spawnDelay": 0.35 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.8 }] },
+        { "index": 10, "interval": 0.85, "goldReward": 42, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 12, "spawnDelay": 0.35 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.5 }] }
+      ]
+    },
+    {
+      "id": "enc_boss_s3",
+      "stageId": "stage_03_spore_woods",
+      "type": "boss",
+      "waves": [
+        { "index": 1, "interval": 1.1, "goldReward": 24, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 8, "spawnDelay": 0.45 }] },
+        { "index": 2, "interval": 0.95, "goldReward": 32, "isBoss": false, "groups": [{ "enemyId": "enemy_squirrel", "count": 8, "spawnDelay": 0.4 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.9 }] },
+        { "index": 3, "interval": 0.8, "goldReward": 42, "isBoss": true, "groups": [{ "enemyId": "enemy_squirrel_king", "count": 1, "spawnDelay": 0.2 }, { "enemyId": "enemy_squirrel", "count": 6, "spawnDelay": 0.55 }] }
+      ]
+    },
+    {
+      "id": "enc_castle_s4",
+      "stageId": "stage_04_dark_canyon",
+      "type": "castle",
+      "waves": [
+        { "index": 1, "interval": 1.3, "goldReward": 24, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 5, "spawnDelay": 0.55 }] },
+        { "index": 2, "interval": 1.2, "goldReward": 26, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 7, "spawnDelay": 0.5 }] },
+        { "index": 3, "interval": 1.1, "goldReward": 28, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 6, "spawnDelay": 0.45 }, { "enemyId": "enemy_mantis", "count": 2, "spawnDelay": 0.7 }] },
+        { "index": 4, "interval": 1.1, "goldReward": 32, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 6, "spawnDelay": 0.45 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.0 }] },
+        { "index": 5, "interval": 1.0, "goldReward": 34, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 9, "spawnDelay": 0.4 }] },
+        { "index": 6, "interval": 1.0, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 6, "spawnDelay": 0.4 }, { "enemyId": "enemy_mantis", "count": 4, "spawnDelay": 0.5 }] },
+        { "index": 7, "interval": 0.95, "goldReward": 38, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 8, "spawnDelay": 0.4 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.8 }] },
+        { "index": 8, "interval": 0.9, "goldReward": 40, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 10, "spawnDelay": 0.35 }] },
+        { "index": 9, "interval": 0.85, "goldReward": 42, "isBoss": false, "groups": [{ "enemyId": "enemy_mantis", "count": 6, "spawnDelay": 0.35 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.7 }] },
+        { "index": 10, "interval": 0.8, "goldReward": 44, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 10, "spawnDelay": 0.3 }, { "enemyId": "enemy_night_mantis", "count": 1, "spawnDelay": 0.5 }] }
+      ]
+    },
+    {
+      "id": "enc_boss_s4",
+      "stageId": "stage_04_dark_canyon",
+      "type": "boss",
+      "waves": [
+        { "index": 1, "interval": 1.0, "goldReward": 26, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 8, "spawnDelay": 0.4 }] },
+        { "index": 2, "interval": 0.9, "goldReward": 34, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 6, "spawnDelay": 0.35 }, { "enemyId": "enemy_night_mantis", "count": 1, "spawnDelay": 0.8 }] },
+        { "index": 3, "interval": 0.75, "goldReward": 44, "isBoss": true, "groups": [{ "enemyId": "enemy_bat_king", "count": 1, "spawnDelay": 0.2 }, { "enemyId": "enemy_bat", "count": 6, "spawnDelay": 0.5 }] }
+      ]
+    },
+    {
+      "id": "enc_castle_s5",
+      "stageId": "stage_05_ruin_gate",
+      "type": "castle",
+      "waves": [
+        { "index": 1, "interval": 1.2, "goldReward": 26, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 5, "spawnDelay": 0.55 }] },
+        { "index": 2, "interval": 1.1, "goldReward": 28, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 7, "spawnDelay": 0.5 }] },
+        { "index": 3, "interval": 1.1, "goldReward": 30, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 5, "spawnDelay": 0.45 }, { "enemyId": "enemy_mantis", "count": 3, "spawnDelay": 0.6 }] },
+        { "index": 4, "interval": 1.0, "goldReward": 34, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 6, "spawnDelay": 0.45 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 1.0 }] },
+        { "index": 5, "interval": 1.0, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 9, "spawnDelay": 0.4 }] },
+        { "index": 6, "interval": 0.95, "goldReward": 38, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 6, "spawnDelay": 0.4 }, { "enemyId": "enemy_shell", "count": 4, "spawnDelay": 0.5 }] },
+        { "index": 7, "interval": 0.9, "goldReward": 40, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 8, "spawnDelay": 0.35 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.8 }] },
+        { "index": 8, "interval": 0.85, "goldReward": 42, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 10, "spawnDelay": 0.35 }] },
+        { "index": 9, "interval": 0.8, "goldReward": 44, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 8, "spawnDelay": 0.3 }, { "enemyId": "enemy_night_mantis", "count": 1, "spawnDelay": 0.7 }] },
+        { "index": 10, "interval": 0.75, "goldReward": 46, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 10, "spawnDelay": 0.3 }, { "enemyId": "enemy_elite_guard", "count": 2, "spawnDelay": 0.5 }] }
+      ]
+    },
+    {
+      "id": "enc_boss_s5",
+      "stageId": "stage_05_ruin_gate",
+      "type": "boss",
+      "waves": [
+        { "index": 1, "interval": 1.0, "goldReward": 28, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 8, "spawnDelay": 0.4 }] },
+        { "index": 2, "interval": 0.85, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 6, "spawnDelay": 0.35 }, { "enemyId": "enemy_night_mantis", "count": 1, "spawnDelay": 0.7 }] },
+        { "index": 3, "interval": 0.7, "goldReward": 46, "isBoss": true, "groups": [{ "enemyId": "enemy_scorpion_guard", "count": 1, "spawnDelay": 0.2 }, { "enemyId": "enemy_scorpion", "count": 6, "spawnDelay": 0.5 }] }
+      ]
+    },
+    {
+      "id": "enc_castle_s6",
+      "stageId": "stage_06_pupil_nest",
+      "type": "castle",
+      "waves": [
+        { "index": 1, "interval": 1.1, "goldReward": 28, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 4, "spawnDelay": 0.4 }, { "enemyId": "enemy_bat", "count": 4, "spawnDelay": 0.5 }] },
+        { "index": 2, "interval": 1.0, "goldReward": 30, "isBoss": false, "groups": [{ "enemyId": "enemy_shell", "count": 4, "spawnDelay": 0.45 }, { "enemyId": "enemy_squirrel", "count": 4, "spawnDelay": 0.5 }] },
+        { "index": 3, "interval": 1.0, "goldReward": 32, "isBoss": false, "groups": [{ "enemyId": "enemy_mantis", "count": 6, "spawnDelay": 0.4 }] },
+        { "index": 4, "interval": 0.95, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 6, "spawnDelay": 0.4 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.9 }] },
+        { "index": 5, "interval": 0.9, "goldReward": 38, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 8, "spawnDelay": 0.35 }, { "enemyId": "enemy_spike", "count": 4, "spawnDelay": 0.4 }] },
+        { "index": 6, "interval": 0.85, "goldReward": 40, "isBoss": false, "groups": [{ "enemyId": "enemy_night_mantis", "count": 1, "spawnDelay": 0.3 }, { "enemyId": "enemy_squirrel", "count": 6, "spawnDelay": 0.4 }] },
+        { "index": 7, "interval": 0.8, "goldReward": 42, "isBoss": false, "groups": [{ "enemyId": "enemy_scorpion", "count": 8, "spawnDelay": 0.35 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.7 }] },
+        { "index": 8, "interval": 0.8, "goldReward": 44, "isBoss": false, "groups": [{ "enemyId": "enemy_mantis", "count": 8, "spawnDelay": 0.3 }, { "enemyId": "enemy_bat", "count": 6, "spawnDelay": 0.35 }] },
+        { "index": 9, "interval": 0.75, "goldReward": 46, "isBoss": false, "groups": [{ "enemyId": "enemy_night_mantis", "count": 2, "spawnDelay": 0.4 }, { "enemyId": "enemy_elite_guard", "count": 1, "spawnDelay": 0.6 }] },
+        { "index": 10, "interval": 0.7, "goldReward": 50, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 6, "spawnDelay": 0.25 }, { "enemyId": "enemy_shell", "count": 4, "spawnDelay": 0.3 }, { "enemyId": "enemy_bat", "count": 4, "spawnDelay": 0.35 }, { "enemyId": "enemy_night_mantis", "count": 1, "spawnDelay": 0.5 }] }
+      ]
+    },
+    {
+      "id": "enc_boss_s6",
+      "stageId": "stage_06_pupil_nest",
+      "type": "boss",
+      "waves": [
+        { "index": 1, "interval": 0.9, "goldReward": 30, "isBoss": false, "groups": [{ "enemyId": "enemy_spike", "count": 8, "spawnDelay": 0.35 }] },
+        { "index": 2, "interval": 0.8, "goldReward": 36, "isBoss": false, "groups": [{ "enemyId": "enemy_bat", "count": 8, "spawnDelay": 0.3 }, { "enemyId": "enemy_night_mantis", "count": 1, "spawnDelay": 0.6 }] },
+        { "index": 3, "interval": 0.65, "goldReward": 60, "isBoss": true, "groups": [{ "enemyId": "enemy_pupil_wing", "count": 1, "spawnDelay": 0.15 }, { "enemyId": "enemy_bat", "count": 4, "spawnDelay": 0.5 }, { "enemyId": "enemy_spike", "count": 4, "spawnDelay": 0.55 }] }
+      ]
+    }
+  ]
+}

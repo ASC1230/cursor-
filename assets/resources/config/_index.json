@@ -1,0 +1,18 @@
+{
+  "game": "风吟九州",
+  "edition": "机兽入侵",
+  "prd": "v2.0",
+  "tables": [
+    "heroes.json",
+    "merge.json",
+    "enemies.json",
+    "waves.json",
+    "cards.json",
+    "maps.json",
+    "stages.json"
+  ],
+  "notes": [
+    "数值只改本目录。Cocos 运行时读 cocos/assets/resources/config 的同步副本。",
+    "PRD p23 夜羽螳掉线索陆与故事篇/章节表冲突；定版以第 27 页为准：关6 Boss=瞳翼完全体，线索陆来自完全体。"
+  ]
+}

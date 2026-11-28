@@ -1,0 +1,424 @@
+{
+  "version": "2.0",
+  "designResolution": {
+    "width": 750,
+    "height": 1334
+  },
+  "battleEconomy": {
+    "startGold": 40,
+    "summonCost": 10,
+    "refreshCost": 2,
+    "killMinion": [
+      5,
+      8
+    ],
+    "killElite": 20,
+    "waveReward": [
+      20,
+      40
+    ]
+  },
+  "castle": {
+    "baseHp": 100,
+    "hpPerChapter": 20,
+    "materialBonusPerLevel": 10,
+    "dmgMinion": 5,
+    "dmgElite": 12,
+    "dmgBossSkill": 20
+  },
+  "rewardsDefault": {
+    "wood": [
+      20,
+      60
+    ],
+    "ore": [
+      20,
+      60
+    ],
+    "herb": [
+      10,
+      30
+    ],
+    "gold": [
+      80,
+      200
+    ]
+  },
+  "clues": [
+    {
+      "id": "clue_01",
+      "index": 1,
+      "numeral": "壹",
+      "from": "雾谷 · 棘牙",
+      "text": "它们护着门，直到门不再认得它们。"
+    },
+    {
+      "id": "clue_02",
+      "index": 2,
+      "numeral": "贰",
+      "from": "风廊 · 巨像",
+      "text": "风车停了，但风还在转。"
+    },
+    {
+      "id": "clue_03",
+      "index": 3,
+      "numeral": "叁",
+      "from": "菌林 · 松鼠王",
+      "text": "菌不是长在这里的，是落在这里的。"
+    },
+    {
+      "id": "clue_04",
+      "index": 4,
+      "numeral": "肆",
+      "from": "峡谷 · 夜蝠",
+      "text": "它收集的从来不是命，是名字。"
+    },
+    {
+      "id": "clue_05",
+      "index": 5,
+      "numeral": "伍",
+      "from": "废墟 · 蝎卫",
+      "text": "所有名字都往一个地方去。"
+    },
+    {
+      "id": "clue_06",
+      "index": 6,
+      "numeral": "陆",
+      "from": "巢穴 · 完全体",
+      "text": "念回来，它们就自由了。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage_01_fog_valley",
+      "index": 1,
+      "act": 1,
+      "name": "雾谷入口",
+      "mapId": "map_fog_valley",
+      "unlock": {
+        "type": "start"
+      },
+      "style": "浓雾、窄路、青铜古门",
+      "bossId": "enemy_spike_hunter",
+      "clueId": "clue_01",
+      "castleEncounterId": "enc_castle_s1",
+      "bossEncounterId": "enc_boss_s1",
+      "castleCount": 1,
+      "castleHp": 100,
+      "rescueHeroIds": [
+        "hero_tuantuan"
+      ],
+      "quests": [
+        {
+          "id": "q_wind",
+          "type": "clue",
+          "required": true,
+          "count": 3,
+          "desc": "找 3 处风纹"
+        },
+        {
+          "id": "q_rescue",
+          "type": "rescue",
+          "required": true,
+          "count": 1,
+          "desc": "救团团"
+        },
+        {
+          "id": "q_castle",
+          "type": "castle",
+          "required": true,
+          "count": 1,
+          "desc": "守 1 座城堡"
+        },
+        {
+          "id": "q_boss",
+          "type": "boss",
+          "required": true,
+          "count": 1,
+          "desc": "打棘牙猎兽"
+        }
+      ],
+      "rewards": {
+        "wood": 24,
+        "ore": 16,
+        "herb": 8,
+        "gold": 90,
+        "clueId": "clue_01",
+        "gems": 3,
+        "exp": 38
+      }
+    },
+    {
+      "id": "stage_02_wind_corridor",
+      "index": 2,
+      "act": 1,
+      "name": "风廊高地",
+      "mapId": "map_wind_corridor",
+      "unlock": {
+        "type": "stageClear",
+        "stageId": "stage_01_fog_valley"
+      },
+      "style": "高台风车、断桥分路",
+      "bossId": "enemy_shell_colossus",
+      "clueId": "clue_02",
+      "castleEncounterId": "enc_castle_s2",
+      "bossEncounterId": "enc_boss_s2",
+      "castleCount": 1,
+      "castleHp": 120,
+      "rescueHeroIds": [
+        "hero_gugu",
+        "hero_dun"
+      ],
+      "quests": [
+        {
+          "id": "q_rescue",
+          "type": "rescue",
+          "required": true,
+          "count": 2,
+          "desc": "救咕咕与敦"
+        },
+        {
+          "id": "q_ore",
+          "type": "material",
+          "required": true,
+          "item": "ore",
+          "count": 16,
+          "desc": "采矿石升级城堡"
+        },
+        {
+          "id": "q_castle",
+          "type": "castle",
+          "required": true,
+          "count": 1,
+          "desc": "守城堡"
+        },
+        {
+          "id": "q_boss",
+          "type": "boss",
+          "required": true,
+          "count": 1,
+          "desc": "打腐壳巨像"
+        }
+      ],
+      "rewards": {
+        "wood": 20,
+        "ore": 28,
+        "herb": 10,
+        "gold": 110,
+        "clueId": "clue_02",
+        "gems": 4,
+        "exp": 46
+      }
+    },
+    {
+      "id": "stage_03_spore_woods",
+      "index": 3,
+      "act": 2,
+      "name": "菌林深处",
+      "mapId": "map_spore_woods",
+      "unlock": {
+        "type": "stageClear",
+        "stageId": "stage_02_wind_corridor"
+      },
+      "style": "发光菌林、孢子迷雾",
+      "bossId": "enemy_squirrel_king",
+      "clueId": "clue_03",
+      "castleEncounterId": "enc_castle_s3",
+      "bossEncounterId": "enc_boss_s3",
+      "castleCount": 2,
+      "castleHp": 140,
+      "rescueHeroIds": [
+        "hero_bengbeng"
+      ],
+      "quests": [
+        {
+          "id": "q_herb",
+          "type": "material",
+          "required": true,
+          "item": "herb",
+          "count": 14,
+          "desc": "采灵草"
+        },
+        {
+          "id": "q_rescue",
+          "type": "rescue",
+          "required": true,
+          "count": 1,
+          "desc": "救蹦蹦"
+        },
+        {
+          "id": "q_castle",
+          "type": "castle",
+          "required": true,
+          "count": 2,
+          "desc": "守双城堡"
+        },
+        {
+          "id": "q_boss",
+          "type": "boss",
+          "required": true,
+          "count": 1,
+          "desc": "打炮尾松鼠王"
+        }
+      ],
+      "rewards": {
+        "wood": 22,
+        "ore": 20,
+        "herb": 24,
+        "gold": 130,
+        "clueId": "clue_03",
+        "gems": 5,
+        "exp": 54
+      }
+    },
+    {
+      "id": "stage_04_dark_canyon",
+      "index": 4,
+      "act": 2,
+      "name": "暗蚀峡谷",
+      "mapId": "map_dark_canyon",
+      "unlock": {
+        "type": "stageClear",
+        "stageId": "stage_03_spore_woods"
+      },
+      "style": "暗色峡谷、光轨机关",
+      "bossId": "enemy_bat_king",
+      "clueId": "clue_04",
+      "castleEncounterId": "enc_castle_s4",
+      "bossEncounterId": "enc_boss_s4",
+      "castleCount": 1,
+      "castleHp": 160,
+      "rescueHeroIds": [
+        "hero_wengweng",
+        "hero_dada"
+      ],
+      "quests": [
+        {
+          "id": "q_clue",
+          "type": "clue",
+          "required": true,
+          "count": 2,
+          "desc": "找齐线索"
+        },
+        {
+          "id": "q_rescue",
+          "type": "rescue",
+          "required": true,
+          "count": 2,
+          "desc": "救嗡嗡与达达"
+        },
+        {
+          "id": "q_castle",
+          "type": "castle",
+          "required": true,
+          "count": 1,
+          "desc": "守城堡"
+        },
+        {
+          "id": "q_boss",
+          "type": "boss",
+          "required": true,
+          "count": 1,
+          "desc": "打夜蝠魔王"
+        }
+      ],
+      "rewards": {
+        "wood": 24,
+        "ore": 24,
+        "herb": 16,
+        "gold": 150,
+        "clueId": "clue_04",
+        "gems": 6,
+        "exp": 62
+      }
+    },
+    {
+      "id": "stage_05_ruin_gate",
+      "index": 5,
+      "act": 3,
+      "name": "古门废墟",
+      "mapId": "map_ruin_gate",
+      "unlock": {
+        "type": "stageClear",
+        "stageId": "stage_04_dark_canyon"
+      },
+      "style": "废墟、双线并进",
+      "bossId": "enemy_scorpion_guard",
+      "clueId": "clue_05",
+      "castleEncounterId": "enc_castle_s5",
+      "bossEncounterId": "enc_boss_s5",
+      "castleCount": 2,
+      "castleHp": 180,
+      "rescueHeroIds": [],
+      "quests": [
+        {
+          "id": "q_castle",
+          "type": "castle",
+          "required": true,
+          "count": 2,
+          "desc": "守双线古门"
+        },
+        {
+          "id": "q_boss",
+          "type": "boss",
+          "required": true,
+          "count": 1,
+          "desc": "打钳尾蝎卫"
+        }
+      ],
+      "rewards": {
+        "wood": 30,
+        "ore": 30,
+        "herb": 18,
+        "gold": 170,
+        "clueId": "clue_05",
+        "gems": 7,
+        "exp": 70
+      }
+    },
+    {
+      "id": "stage_06_pupil_nest",
+      "index": 6,
+      "act": 3,
+      "name": "瞳翼巢穴",
+      "mapId": "map_pupil_nest",
+      "unlock": {
+        "type": "clues",
+        "count": 5
+      },
+      "style": "巢穴、三阶段战场",
+      "bossId": "enemy_pupil_wing",
+      "clueId": "clue_06",
+      "castleEncounterId": "enc_castle_s6",
+      "bossEncounterId": "enc_boss_s6",
+      "castleCount": 1,
+      "castleHp": 200,
+      "rescueHeroIds": [],
+      "quests": [
+        {
+          "id": "q_castle",
+          "type": "castle",
+          "required": true,
+          "count": 1,
+          "desc": "守最终城堡"
+        },
+        {
+          "id": "q_boss",
+          "type": "boss",
+          "required": true,
+          "count": 1,
+          "desc": "三阶段 Boss 瞳翼完全体"
+        }
+      ],
+      "rewards": {
+        "wood": 40,
+        "ore": 40,
+        "herb": 24,
+        "gold": 200,
+        "clueId": "clue_06",
+        "gems": 8,
+        "exp": 78
+      }
+    }
+  ]
+}

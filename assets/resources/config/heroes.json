@@ -1,0 +1,134 @@
+{
+  "version": "2.0",
+  "rosterCap": 5,
+  "maxFieldUnits": 12,
+  "starMax": 4,
+  "units": [
+    {
+      "id": "hero_tuantuan",
+      "name": "拳拳熊猫·团团",
+      "shortName": "团团",
+      "role": "warrior",
+      "core": "steel",
+      "keywords": ["melee", "armor_break"],
+      "rescueStageId": "stage_01_fog_valley",
+      "skillId": "armor_break_claw",
+      "skillName": "破甲连爪",
+      "skillDesc": "近战连爪，使目标随后受到的伤害提高。",
+      "storyBefore": "被孢子污染的风铸机兵，仍在护门。",
+      "storyAfter": "救出后恢复，第一句话是门还好吗。",
+      "portrait": "hero_tuantuan",
+      "stars": {
+        "1": { "hp": 140, "atk": 22, "atkSpeed": 1.0 },
+        "2": { "hp": 220, "atk": 36, "atkSpeed": 1.05 },
+        "3": { "hp": 330, "atk": 54, "atkSpeed": 1.12 },
+        "4": { "hp": 490, "atk": 78, "atkSpeed": 1.2 }
+      }
+    },
+    {
+      "id": "hero_dun",
+      "name": "垒犀·敦",
+      "shortName": "敦",
+      "role": "tank",
+      "core": "steel",
+      "keywords": ["shield", "frontline"],
+      "rescueStageId": "stage_02_wind_corridor",
+      "skillId": "horn_shield",
+      "skillName": "角盾",
+      "skillDesc": "挡在最前，周期性抵挡一次伤害。",
+      "storyBefore": "守古门的青铜犀，倒在断桥头。",
+      "storyAfter": "站过很久，身上全是锈和风纹。",
+      "portrait": "hero_dun",
+      "stars": {
+        "1": { "hp": 220, "atk": 12, "atkSpeed": 0.7 },
+        "2": { "hp": 350, "atk": 18, "atkSpeed": 0.74 },
+        "3": { "hp": 520, "atk": 26, "atkSpeed": 0.78 },
+        "4": { "hp": 760, "atk": 38, "atkSpeed": 0.84 }
+      }
+    },
+    {
+      "id": "hero_gugu",
+      "name": "辉枭·咕咕",
+      "shortName": "咕咕",
+      "role": "mage",
+      "core": "light",
+      "keywords": ["ranged", "splash"],
+      "rescueStageId": "stage_02_wind_corridor",
+      "skillId": "radiant_splash",
+      "skillName": "辉光溅射",
+      "skillDesc": "远程光伞，命中时溅射周围敌人。",
+      "storyBefore": "被光束困住的风林守卫。",
+      "storyAfter": "从风车顶被救下，光重新认得它。",
+      "portrait": "hero_gugu",
+      "stars": {
+        "1": { "hp": 90, "atk": 28, "atkSpeed": 0.8 },
+        "2": { "hp": 140, "atk": 44, "atkSpeed": 0.86 },
+        "3": { "hp": 210, "atk": 66, "atkSpeed": 0.94 },
+        "4": { "hp": 310, "atk": 96, "atkSpeed": 1.02 }
+      }
+    },
+    {
+      "id": "hero_bengbeng",
+      "name": "跃鼠·蹦蹦",
+      "shortName": "蹦蹦",
+      "role": "support",
+      "core": "wind",
+      "keywords": ["heal", "dragon_repair"],
+      "rescueStageId": "stage_03_spore_woods",
+      "skillId": "quick_fix",
+      "skillName": "快修",
+      "skillDesc": "治疗友方，并可修复伙伴龙。",
+      "storyBefore": "负伤的机关鼠。",
+      "storyAfter": "自己还站不稳，先修好伙伴龙的翅扣。",
+      "portrait": "hero_bengbeng",
+      "stars": {
+        "1": { "hp": 100, "atk": 10, "atkSpeed": 1.1 },
+        "2": { "hp": 160, "atk": 16, "atkSpeed": 1.16 },
+        "3": { "hp": 240, "atk": 24, "atkSpeed": 1.24 },
+        "4": { "hp": 350, "atk": 34, "atkSpeed": 1.32 }
+      }
+    },
+    {
+      "id": "hero_wengweng",
+      "name": "弹蜂·嗡嗡",
+      "shortName": "嗡嗡",
+      "role": "archer",
+      "core": "light",
+      "keywords": ["ranged", "pierce"],
+      "rescueStageId": "stage_04_dark_canyon",
+      "skillId": "rail_nail",
+      "skillName": "光轨钉",
+      "skillDesc": "远程穿透，沿光轨钉直线。",
+      "storyBefore": "断了光轨钉的采蜜机兵。",
+      "storyAfter": "被暗蚀时会互相攻击，喊名字才会慢下来。",
+      "portrait": "hero_wengweng",
+      "stars": {
+        "1": { "hp": 95, "atk": 24, "atkSpeed": 1.2 },
+        "2": { "hp": 150, "atk": 38, "atkSpeed": 1.28 },
+        "3": { "hp": 225, "atk": 56, "atkSpeed": 1.36 },
+        "4": { "hp": 330, "atk": 80, "atkSpeed": 1.46 }
+      }
+    },
+    {
+      "id": "hero_dada",
+      "name": "闪豹·达达",
+      "shortName": "达达",
+      "role": "assassin",
+      "core": "wind",
+      "keywords": ["haste", "on_kill"],
+      "rescueStageId": "stage_04_dark_canyon",
+      "skillId": "wind_blade",
+      "skillName": "风刃",
+      "skillDesc": "高速切入，击杀后短暂加速。",
+      "storyBefore": "被暗蚀控制的迅捷猎手。",
+      "storyAfter": "名字被喊回来以后，不再攻击伙伴。",
+      "portrait": "hero_dada",
+      "stars": {
+        "1": { "hp": 80, "atk": 30, "atkSpeed": 1.5 },
+        "2": { "hp": 125, "atk": 48, "atkSpeed": 1.6 },
+        "3": { "hp": 185, "atk": 72, "atkSpeed": 1.72 },
+        "4": { "hp": 270, "atk": 104, "atkSpeed": 1.86 }
+      }
+    }
+  ]
+}

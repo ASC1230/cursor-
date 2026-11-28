@@ -1,0 +1,1356 @@
+{
+  "version": "2.0",
+  "tileSize": 64,
+  "origin": "top-left",
+  "maps": [
+    {
+      "id": "map_fog_valley",
+      "stageId": "stage_01_fog_valley",
+      "name": "雾谷入口",
+      "width": 40,
+      "height": 56,
+      "palette": [
+        "fog",
+        "grass",
+        "bronze_gate",
+        "water"
+      ],
+      "routes": [
+        {
+          "id": "safe",
+          "focus": "material_rescue",
+          "risk": "low",
+          "nodes": [
+            "poi_spawn",
+            "poi_wood",
+            "poi_rescue_tuantuan",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "clue",
+          "focus": "wind_castle",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_1",
+            "poi_wind_2",
+            "poi_wind_3",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "danger",
+          "focus": "nest",
+          "risk": "high",
+          "nodes": [
+            "poi_spawn",
+            "poi_hub",
+            "poi_nest",
+            "poi_gate"
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_spawn",
+          "type": "spawn",
+          "name": "雾谷入口",
+          "tile": [
+            8,
+            50
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_hub",
+          "type": "hub",
+          "name": "古门前坪",
+          "tile": [
+            20,
+            28
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_wind_1",
+          "type": "clue",
+          "name": "风纹·左坡",
+          "tile": [
+            6,
+            40
+          ],
+          "required": true,
+          "payload": {
+            "cluePiece": 1
+          }
+        },
+        {
+          "id": "poi_wind_2",
+          "type": "clue",
+          "name": "风纹·溪边",
+          "tile": [
+            28,
+            36
+          ],
+          "required": true,
+          "payload": {
+            "cluePiece": 2
+          }
+        },
+        {
+          "id": "poi_wind_3",
+          "type": "clue",
+          "name": "风纹·门楣",
+          "tile": [
+            18,
+            22
+          ],
+          "required": true,
+          "payload": {
+            "cluePiece": 3
+          }
+        },
+        {
+          "id": "poi_rescue_tuantuan",
+          "type": "rescue",
+          "name": "倒下的团团",
+          "tile": [
+            16,
+            24
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_tuantuan"
+          }
+        },
+        {
+          "id": "poi_wood",
+          "type": "material",
+          "name": "风折木",
+          "tile": [
+            10,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "item": "wood",
+            "amount": 12
+          }
+        },
+        {
+          "id": "poi_ore",
+          "type": "material",
+          "name": "青铜碎矿",
+          "tile": [
+            30,
+            30
+          ],
+          "required": false,
+          "payload": {
+            "item": "ore",
+            "amount": 8
+          }
+        },
+        {
+          "id": "poi_castle",
+          "type": "castle",
+          "name": "青铜古门",
+          "tile": [
+            20,
+            18
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s1"
+          }
+        },
+        {
+          "id": "poi_nest",
+          "type": "nest",
+          "name": "棘牙兽巢",
+          "tile": [
+            32,
+            10
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_boss_s1"
+          }
+        },
+        {
+          "id": "poi_gate",
+          "type": "gate",
+          "name": "通往风廊的古门",
+          "tile": [
+            20,
+            4
+          ],
+          "required": true
+        },
+        {
+          "id": "poi_treasure_chest",
+          "type": "treasure",
+          "name": "古木宝箱",
+          "tile": [
+            24,
+            32
+          ],
+          "required": false,
+          "payload": {
+            "item": "treasure",
+            "amount": 1
+          }
+        },
+        {
+          "id": "poi_herb",
+          "type": "material",
+          "name": "雾谷灵草",
+          "tile": [
+            14,
+            42
+          ],
+          "required": false,
+          "payload": {
+            "item": "herb",
+            "amount": 6
+          }
+        }
+      ],
+      "fogRegions": [
+        {
+          "id": "fog_south",
+          "rect": [
+            0,
+            36,
+            40,
+            20
+          ]
+        },
+        {
+          "id": "fog_mid",
+          "rect": [
+            0,
+            16,
+            40,
+            20
+          ]
+        },
+        {
+          "id": "fog_north",
+          "rect": [
+            0,
+            0,
+            40,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map_wind_corridor",
+      "stageId": "stage_02_wind_corridor",
+      "name": "风廊高地",
+      "width": 44,
+      "height": 58,
+      "palette": [
+        "windmill",
+        "bridge",
+        "ore",
+        "grass"
+      ],
+      "routes": [
+        {
+          "id": "safe",
+          "focus": "ore_rescue",
+          "risk": "low",
+          "nodes": [
+            "poi_spawn",
+            "poi_ore",
+            "poi_rescue_dun",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "clue",
+          "focus": "mill_gugu",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_1",
+            "poi_rescue_gugu",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "danger",
+          "focus": "nest",
+          "risk": "high",
+          "nodes": [
+            "poi_spawn",
+            "poi_bridge",
+            "poi_nest",
+            "poi_gate"
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_spawn",
+          "type": "spawn",
+          "name": "高地入口",
+          "tile": [
+            6,
+            52
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_hub",
+          "type": "hub",
+          "name": "风车坪",
+          "tile": [
+            22,
+            30
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_wind_1",
+          "type": "clue",
+          "name": "风纹·风车",
+          "tile": [
+            12,
+            38
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 1
+          }
+        },
+        {
+          "id": "poi_wind_2",
+          "type": "clue",
+          "name": "风纹·矿脉",
+          "tile": [
+            34,
+            28
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 2
+          }
+        },
+        {
+          "id": "poi_rescue_gugu",
+          "type": "rescue",
+          "name": "被困的咕咕",
+          "tile": [
+            14,
+            20
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_gugu"
+          }
+        },
+        {
+          "id": "poi_rescue_dun",
+          "type": "rescue",
+          "name": "断桥头的敦",
+          "tile": [
+            26,
+            22
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_dun"
+          }
+        },
+        {
+          "id": "poi_ore",
+          "type": "material",
+          "name": "高地矿脉",
+          "tile": [
+            32,
+            40
+          ],
+          "required": true,
+          "payload": {
+            "item": "ore",
+            "amount": 16
+          }
+        },
+        {
+          "id": "poi_wood",
+          "type": "material",
+          "name": "廊边枯木",
+          "tile": [
+            8,
+            32
+          ],
+          "required": false,
+          "payload": {
+            "item": "wood",
+            "amount": 10
+          }
+        },
+        {
+          "id": "poi_bridge",
+          "type": "hub",
+          "name": "断桥",
+          "tile": [
+            24,
+            24
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_castle",
+          "type": "castle",
+          "name": "风廊古门",
+          "tile": [
+            22,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s2"
+          }
+        },
+        {
+          "id": "poi_nest",
+          "type": "nest",
+          "name": "巨像兽巢",
+          "tile": [
+            36,
+            8
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_boss_s2"
+          }
+        },
+        {
+          "id": "poi_gate",
+          "type": "gate",
+          "name": "通往菌林的古门",
+          "tile": [
+            22,
+            3
+          ],
+          "required": true
+        },
+        {
+          "id": "poi_treasure_chest",
+          "type": "treasure",
+          "name": "古木宝箱",
+          "tile": [
+            18,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "item": "treasure",
+            "amount": 1
+          }
+        }
+      ],
+      "fogRegions": [
+        {
+          "id": "fog_south",
+          "rect": [
+            0,
+            38,
+            44,
+            20
+          ]
+        },
+        {
+          "id": "fog_mid",
+          "rect": [
+            0,
+            16,
+            44,
+            22
+          ]
+        },
+        {
+          "id": "fog_north",
+          "rect": [
+            0,
+            0,
+            44,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map_spore_woods",
+      "stageId": "stage_03_spore_woods",
+      "name": "菌林深处",
+      "width": 48,
+      "height": 60,
+      "palette": [
+        "glow_fungus",
+        "spore_fog",
+        "grass"
+      ],
+      "routes": [
+        {
+          "id": "safe",
+          "focus": "herb_rescue",
+          "risk": "low",
+          "nodes": [
+            "poi_spawn",
+            "poi_herb",
+            "poi_rescue_bengbeng",
+            "poi_castle_a"
+          ]
+        },
+        {
+          "id": "clue",
+          "focus": "dual_castle",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_1",
+            "poi_castle_a",
+            "poi_castle_b"
+          ]
+        },
+        {
+          "id": "danger",
+          "focus": "nest",
+          "risk": "high",
+          "nodes": [
+            "poi_spawn",
+            "poi_hub",
+            "poi_nest",
+            "poi_gate"
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_spawn",
+          "type": "spawn",
+          "name": "菌林边缘",
+          "tile": [
+            8,
+            54
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_hub",
+          "type": "hub",
+          "name": "发光菌坪",
+          "tile": [
+            24,
+            32
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_wind_1",
+          "type": "clue",
+          "name": "风纹·菌盖",
+          "tile": [
+            10,
+            40
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 1
+          }
+        },
+        {
+          "id": "poi_wind_2",
+          "type": "clue",
+          "name": "风纹·孢子井",
+          "tile": [
+            36,
+            26
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 2
+          }
+        },
+        {
+          "id": "poi_rescue_bengbeng",
+          "type": "rescue",
+          "name": "负伤的蹦蹦",
+          "tile": [
+            18,
+            28
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_bengbeng"
+          }
+        },
+        {
+          "id": "poi_herb",
+          "type": "material",
+          "name": "灵草丛",
+          "tile": [
+            12,
+            36
+          ],
+          "required": true,
+          "payload": {
+            "item": "herb",
+            "amount": 14
+          }
+        },
+        {
+          "id": "poi_wood",
+          "type": "material",
+          "name": "菌木",
+          "tile": [
+            30,
+            44
+          ],
+          "required": false,
+          "payload": {
+            "item": "wood",
+            "amount": 10
+          }
+        },
+        {
+          "id": "poi_spirit",
+          "type": "spirit",
+          "name": "林中精灵",
+          "tile": [
+            40,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "petId": "pet_glowspore"
+          }
+        },
+        {
+          "id": "poi_castle_a",
+          "type": "castle",
+          "name": "西侧古门",
+          "tile": [
+            12,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s3"
+          }
+        },
+        {
+          "id": "poi_castle_b",
+          "type": "castle",
+          "name": "东侧古门",
+          "tile": [
+            34,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s3"
+          }
+        },
+        {
+          "id": "poi_nest",
+          "type": "nest",
+          "name": "松鼠王巢",
+          "tile": [
+            24,
+            8
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_boss_s3"
+          }
+        },
+        {
+          "id": "poi_gate",
+          "type": "gate",
+          "name": "通往峡谷的古门",
+          "tile": [
+            24,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "poi_treasure_chest",
+          "type": "treasure",
+          "name": "古木宝箱",
+          "tile": [
+            28,
+            38
+          ],
+          "required": false,
+          "payload": {
+            "item": "treasure",
+            "amount": 1
+          }
+        }
+      ],
+      "fogRegions": [
+        {
+          "id": "fog_south",
+          "rect": [
+            0,
+            40,
+            48,
+            20
+          ]
+        },
+        {
+          "id": "fog_mid",
+          "rect": [
+            0,
+            18,
+            48,
+            22
+          ]
+        },
+        {
+          "id": "fog_north",
+          "rect": [
+            0,
+            0,
+            48,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map_dark_canyon",
+      "stageId": "stage_04_dark_canyon",
+      "name": "暗蚀峡谷",
+      "width": 46,
+      "height": 62,
+      "palette": [
+        "canyon",
+        "rail",
+        "dark"
+      ],
+      "routes": [
+        {
+          "id": "safe",
+          "focus": "rescue_wengweng",
+          "risk": "low",
+          "nodes": [
+            "poi_spawn",
+            "poi_rail",
+            "poi_rescue_wengweng",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "clue",
+          "focus": "names",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_1",
+            "poi_wind_2",
+            "poi_rescue_dada",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "danger",
+          "focus": "nest",
+          "risk": "high",
+          "nodes": [
+            "poi_spawn",
+            "poi_hub",
+            "poi_nest",
+            "poi_gate"
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_spawn",
+          "type": "spawn",
+          "name": "峡口",
+          "tile": [
+            8,
+            56
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_hub",
+          "type": "hub",
+          "name": "光轨枢纽",
+          "tile": [
+            22,
+            32
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_wind_1",
+          "type": "clue",
+          "name": "风纹·断轨",
+          "tile": [
+            6,
+            42
+          ],
+          "required": true,
+          "payload": {
+            "cluePiece": 1
+          }
+        },
+        {
+          "id": "poi_wind_2",
+          "type": "clue",
+          "name": "风纹·名字墙",
+          "tile": [
+            38,
+            24
+          ],
+          "required": true,
+          "payload": {
+            "cluePiece": 2
+          }
+        },
+        {
+          "id": "poi_rail",
+          "type": "hub",
+          "name": "光轨",
+          "tile": [
+            20,
+            38
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_rescue_wengweng",
+          "type": "rescue",
+          "name": "暗蚀中的嗡嗡",
+          "tile": [
+            14,
+            22
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_wengweng"
+          }
+        },
+        {
+          "id": "poi_rescue_dada",
+          "type": "rescue",
+          "name": "暗蚀中的达达",
+          "tile": [
+            30,
+            20
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_dada"
+          }
+        },
+        {
+          "id": "poi_ore",
+          "type": "material",
+          "name": "轨旁矿",
+          "tile": [
+            34,
+            40
+          ],
+          "required": false,
+          "payload": {
+            "item": "ore",
+            "amount": 12
+          }
+        },
+        {
+          "id": "poi_herb",
+          "type": "material",
+          "name": "夜露草",
+          "tile": [
+            10,
+            30
+          ],
+          "required": false,
+          "payload": {
+            "item": "herb",
+            "amount": 8
+          }
+        },
+        {
+          "id": "poi_castle",
+          "type": "castle",
+          "name": "峡谷古门",
+          "tile": [
+            22,
+            14
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s4"
+          }
+        },
+        {
+          "id": "poi_nest",
+          "type": "nest",
+          "name": "夜蝠巢",
+          "tile": [
+            36,
+            8
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_boss_s4"
+          }
+        },
+        {
+          "id": "poi_gate",
+          "type": "gate",
+          "name": "通往废墟的古门",
+          "tile": [
+            22,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "poi_treasure_chest",
+          "type": "treasure",
+          "name": "古木宝箱",
+          "tile": [
+            18,
+            28
+          ],
+          "required": false,
+          "payload": {
+            "item": "treasure",
+            "amount": 1
+          }
+        }
+      ],
+      "fogRegions": [
+        {
+          "id": "fog_south",
+          "rect": [
+            0,
+            42,
+            46,
+            20
+          ]
+        },
+        {
+          "id": "fog_mid",
+          "rect": [
+            0,
+            18,
+            46,
+            24
+          ]
+        },
+        {
+          "id": "fog_north",
+          "rect": [
+            0,
+            0,
+            46,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map_ruin_gate",
+      "stageId": "stage_05_ruin_gate",
+      "name": "古门废墟",
+      "width": 50,
+      "height": 60,
+      "palette": [
+        "ruin",
+        "dual_lane",
+        "bronze"
+      ],
+      "routes": [
+        {
+          "id": "left",
+          "focus": "west_lane",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_castle_west",
+            "poi_gate"
+          ]
+        },
+        {
+          "id": "right",
+          "focus": "east_lane",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_castle_east",
+            "poi_gate"
+          ]
+        },
+        {
+          "id": "danger",
+          "focus": "nest",
+          "risk": "high",
+          "nodes": [
+            "poi_spawn",
+            "poi_hub",
+            "poi_nest",
+            "poi_gate"
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_spawn",
+          "type": "spawn",
+          "name": "废墟入口",
+          "tile": [
+            24,
+            54
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_hub",
+          "type": "hub",
+          "name": "塌门广场",
+          "tile": [
+            24,
+            30
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_wind_1",
+          "type": "clue",
+          "name": "风纹·缺口",
+          "tile": [
+            8,
+            36
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 1
+          }
+        },
+        {
+          "id": "poi_wood",
+          "type": "material",
+          "name": "梁木",
+          "tile": [
+            12,
+            40
+          ],
+          "required": false,
+          "payload": {
+            "item": "wood",
+            "amount": 14
+          }
+        },
+        {
+          "id": "poi_ore",
+          "type": "material",
+          "name": "残砖矿",
+          "tile": [
+            38,
+            40
+          ],
+          "required": false,
+          "payload": {
+            "item": "ore",
+            "amount": 14
+          }
+        },
+        {
+          "id": "poi_castle_west",
+          "type": "castle",
+          "name": "西线古门",
+          "tile": [
+            10,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s5"
+          }
+        },
+        {
+          "id": "poi_castle_east",
+          "type": "castle",
+          "name": "东线古门",
+          "tile": [
+            38,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s5"
+          }
+        },
+        {
+          "id": "poi_nest",
+          "type": "nest",
+          "name": "蝎卫巢",
+          "tile": [
+            24,
+            8
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_boss_s5"
+          }
+        },
+        {
+          "id": "poi_gate",
+          "type": "gate",
+          "name": "通往巢穴的古门",
+          "tile": [
+            24,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "poi_treasure_chest",
+          "type": "treasure",
+          "name": "古木宝箱",
+          "tile": [
+            24,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "item": "treasure",
+            "amount": 1
+          }
+        }
+      ],
+      "fogRegions": [
+        {
+          "id": "fog_south",
+          "rect": [
+            0,
+            40,
+            50,
+            20
+          ]
+        },
+        {
+          "id": "fog_mid",
+          "rect": [
+            0,
+            16,
+            50,
+            24
+          ]
+        },
+        {
+          "id": "fog_north",
+          "rect": [
+            0,
+            0,
+            50,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map_pupil_nest",
+      "stageId": "stage_06_pupil_nest",
+      "name": "瞳翼巢穴",
+      "width": 42,
+      "height": 54,
+      "palette": [
+        "nest",
+        "nameless_wall",
+        "dark"
+      ],
+      "routes": [
+        {
+          "id": "safe",
+          "focus": "names",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_1",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "clue",
+          "focus": "archive",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_2",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "danger",
+          "focus": "final",
+          "risk": "high",
+          "nodes": [
+            "poi_spawn",
+            "poi_castle",
+            "poi_nest",
+            "poi_gate"
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_spawn",
+          "type": "spawn",
+          "name": "巢穴入口",
+          "tile": [
+            20,
+            48
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_hub",
+          "type": "hub",
+          "name": "无名厅",
+          "tile": [
+            20,
+            28
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_wind_1",
+          "type": "clue",
+          "name": "未念完的名字",
+          "tile": [
+            8,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 1
+          }
+        },
+        {
+          "id": "poi_wind_2",
+          "type": "clue",
+          "name": "墙上的回响",
+          "tile": [
+            32,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 2
+          }
+        },
+        {
+          "id": "poi_herb",
+          "type": "material",
+          "name": "最后的灵草",
+          "tile": [
+            10,
+            22
+          ],
+          "required": false,
+          "payload": {
+            "item": "herb",
+            "amount": 10
+          }
+        },
+        {
+          "id": "poi_castle",
+          "type": "castle",
+          "name": "最终城堡",
+          "tile": [
+            20,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s6"
+          }
+        },
+        {
+          "id": "poi_nest",
+          "type": "nest",
+          "name": "瞳翼完全体",
+          "tile": [
+            20,
+            8
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_boss_s6"
+          }
+        },
+        {
+          "id": "poi_gate",
+          "type": "gate",
+          "name": "风重新干净的出口",
+          "tile": [
+            20,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "poi_treasure_chest",
+          "type": "treasure",
+          "name": "古木宝箱",
+          "tile": [
+            26,
+            24
+          ],
+          "required": false,
+          "payload": {
+            "item": "treasure",
+            "amount": 1
+          }
+        }
+      ],
+      "fogRegions": [
+        {
+          "id": "fog_south",
+          "rect": [
+            0,
+            36,
+            42,
+            18
+          ]
+        },
+        {
+          "id": "fog_mid",
+          "rect": [
+            0,
+            16,
+            42,
+            20
+          ]
+        },
+        {
+          "id": "fog_north",
+          "rect": [
+            0,
+            0,
+            42,
+            16
+          ]
+        }
+      ]
+    }
+  ]
+}

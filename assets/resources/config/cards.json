@@ -1,0 +1,115 @@
+{
+  "version": "2.0",
+  "draftSize": 3,
+  "freeRefreshPerWave": 1,
+  "cards": [
+    {
+      "id": "card_armor_break",
+      "name": "破甲",
+      "type": "hero",
+      "rarity": "rare",
+      "targetHeroId": "hero_tuantuan",
+      "effect": { "kind": "damage_taken_amp", "value": 0.15 },
+      "desc": "团团攻击附带破甲，受伤 +15%。"
+    },
+    {
+      "id": "card_wind_grace",
+      "name": "风之恩惠",
+      "type": "global",
+      "rarity": "common",
+      "targetHeroId": null,
+      "effect": { "kind": "atk_speed_all", "value": 0.1 },
+      "desc": "全队攻速 +10%。"
+    },
+    {
+      "id": "card_horn_shield",
+      "name": "角盾",
+      "type": "hero",
+      "rarity": "rare",
+      "targetHeroId": "hero_dun",
+      "effect": { "kind": "periodic_block", "interval": 6 },
+      "desc": "敦每 6 秒给自己挡一次。"
+    },
+    {
+      "id": "card_gate_echo",
+      "name": "风门回响",
+      "type": "castle",
+      "rarity": "rare",
+      "targetHeroId": null,
+      "effect": { "kind": "castle_heal_ratio", "value": 0.1 },
+      "desc": "城堡血量回复 10%。"
+    },
+    {
+      "id": "card_light_splash",
+      "name": "辉光余波",
+      "type": "hero",
+      "rarity": "rare",
+      "targetHeroId": "hero_gugu",
+      "effect": { "kind": "splash_plus", "value": 1 },
+      "desc": "咕咕溅射 +1 目标。"
+    },
+    {
+      "id": "card_quick_fix",
+      "name": "快修加持",
+      "type": "hero",
+      "rarity": "common",
+      "targetHeroId": "hero_bengbeng",
+      "effect": { "kind": "heal_amp", "value": 0.2 },
+      "desc": "蹦蹦治疗 +20%。"
+    },
+    {
+      "id": "card_rail_nail",
+      "name": "光轨加钉",
+      "type": "hero",
+      "rarity": "rare",
+      "targetHeroId": "hero_wengweng",
+      "effect": { "kind": "pierce_plus", "value": 1 },
+      "desc": "嗡嗡穿透 +1。"
+    },
+    {
+      "id": "card_wind_blade",
+      "name": "风刃迅捷",
+      "type": "hero",
+      "rarity": "rare",
+      "targetHeroId": "hero_dada",
+      "effect": { "kind": "on_kill_atk_speed", "value": 0.08 },
+      "desc": "达达击杀攻速 +8%。"
+    },
+    {
+      "id": "card_castle_stone",
+      "name": "古门加固",
+      "type": "castle",
+      "rarity": "common",
+      "targetHeroId": null,
+      "effect": { "kind": "castle_max_hp", "value": 15 },
+      "desc": "城堡最大血 +15。"
+    },
+    {
+      "id": "card_summon_discount",
+      "name": "风铸优惠",
+      "type": "global",
+      "rarity": "common",
+      "targetHeroId": null,
+      "effect": { "kind": "summon_cost", "value": -2 },
+      "desc": "召唤费用 -2。"
+    },
+    {
+      "id": "card_merge_luck",
+      "name": "共鸣之风",
+      "type": "global",
+      "rarity": "epic",
+      "targetHeroId": null,
+      "effect": { "kind": "super_evolve_chance", "value": 0.05 },
+      "desc": "超阶概率 +5%。"
+    },
+    {
+      "id": "card_gold_wind",
+      "name": "风里拾金",
+      "type": "global",
+      "rarity": "common",
+      "targetHeroId": null,
+      "effect": { "kind": "kill_gold", "value": 2 },
+      "desc": "击杀掉落 +2。"
+    }
+  ]
+}
