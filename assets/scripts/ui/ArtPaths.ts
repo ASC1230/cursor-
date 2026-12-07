@@ -1,8 +1,13 @@
 export const Art = {
     homeBg: 'art/ui/home_bg',
     bootBg: 'art/ui/boot_bg',
+    btnEnter: 'art/ui/btn_enter',
     btnExplore: 'art/ui/btn_explore',
+    loadEmpty: 'art/ui/load_empty',
+    loadHalf: 'art/ui/load_half',
+    loadFull: 'art/ui/load_full',
     gold: 'art/ui/gold',
+    gem: 'art/ui/gem',
     avatar: 'art/ui/avatar',
     navMap: 'art/ui/nav_map',
     navRole: 'art/ui/nav_role',
@@ -13,11 +18,49 @@ export const Art = {
     settings: 'art/ui/settings',
     child: 'art/player/child',
     dragon: 'art/player/dragon',
+    playerDir: {
+        n: 'art/player/dir8/n',
+        nw: 'art/player/dir8/nw',
+        w: 'art/player/dir8/w',
+        sw: 'art/player/dir8/sw',
+        s: 'art/player/dir8/s',
+        se: 'art/player/dir8/se',
+        e: 'art/player/dir8/e',
+        ne: 'art/player/dir8/ne',
+        check: 'art/player/dir8/check',
+    },
     fog: 'art/tiles/fog',
     grass: 'art/tiles/grass',
     water: 'art/tiles/water',
     keep: 'art/props/keep',
+    /** 西区地图（勿与结算 fail 的 tiles/gate 混淆） */
+    westMap: 'art/props/gate',
     gate: 'art/props/gate',
+    castle: 'art/tiles/castle',
+    /** 守关整页：图3 幻雾空场（含烘焙 UI），代码只铺热区 */
+    castleBg: {
+        fog: 'art/tiles/castle',
+        purple: 'art/ui/castle_bg',
+        default: 'art/tiles/castle',
+    },
+    castlePage: 'art/tiles/castle',
+    popup: {
+        pause: 'art/ui/btn_explore',
+        task: 'art/ui/nav_role',
+        bag: 'art/ui/nav_spirit',
+        rescue: 'art/props/windmill',
+    },
+    result: {
+        win: 'art/stages/s6',
+        fail: 'art/tiles/gate',
+    },
+    fogValley: {
+        center: 'art/tiles/grass',
+        n: 'art/tiles/fog',
+        e: 'art/props/keep',
+        s: 'art/tiles/water',
+        w: 'art/props/gate',
+    },
     totem: 'art/props/totem',
     wind: 'art/items/wind',
     wood: 'art/items/wood',
@@ -25,6 +68,33 @@ export const Art = {
     herb: 'art/items/herb',
     clues: 'art/items/clues',
     shard: 'art/items/shard',
+    cards: 'art/items/cards',
+    cluePiece: {
+        n: 'art/items/shard',
+        e: 'art/items/cards',
+        w: 'art/props/fungus',
+        s: 'art/props/bridge',
+        c: 'art/items/wind',
+        full: 'art/items/clues',
+    },
+    gear: {
+        staff: 'art/player/staffs',
+        blade: 'art/ui/gold',
+        sword: 'art/ui/gem',
+    },
+    /** 探索 HUD：透明底独立件，按 750×1334 脚印摆 */
+    hud: {
+        avatarBar: 'art/ui/avatar',
+        pause: 'art/ui/settings',
+        taskBtn: 'art/ui/task',
+        bagBtn: 'art/ui/bag',
+        compass: 'art/ui/nav_map',
+        taskPanel: 'art/ui/nav_role',
+        bagPanel: 'art/ui/nav_spirit',
+        pausePopup: 'art/ui/btn_explore',
+        win: 'art/stages/s6',
+        fail: 'art/tiles/gate',
+    },
     spike: 'art/enemies/spike_hunter',
     pages: {
         home: 'art/pages/home',
@@ -39,6 +109,8 @@ export const Art = {
         weapon: 'art/pages/weapon',
         totem: 'art/pages/totem',
         skin: 'art/pages/skin',
+        pet: 'art/ui/nav_shop',
+        clue: 'art/player/child',
     },
     islands: [
         'art/islands/s1',
@@ -47,6 +119,16 @@ export const Art = {
         'art/islands/s4',
         'art/islands/s5',
         'art/islands/s6',
+        'art/pages/home',
+    ],
+    stagePages: [
+        'art/islands/s1',
+        'art/islands/s2',
+        'art/islands/s3',
+        'art/islands/s4',
+        'art/islands/s5',
+        'art/islands/s6',
+        'art/pages/home',
     ],
     heroes: {
         hero_tuantuan: 'art/heroes/tuantuan',
@@ -55,6 +137,9 @@ export const Art = {
         hero_bengbeng: 'art/heroes/bengbeng',
         hero_wengweng: 'art/heroes/wengweng',
         hero_dada: 'art/heroes/dada',
+        hero_shield: 'art/heroes/dun',
+        hero_healer: 'art/heroes/gugu',
+        hero_archer: 'art/heroes/bengbeng',
     } as Record<string, string>,
     enemies: {
         enemy_spike: 'art/enemies/spike_hunter',
@@ -72,4 +157,10 @@ export const Art = {
         enemy_pupil_wing: 'art/enemies/pupil',
         enemy_elite_guard: 'art/enemies/mantis',
     } as Record<string, string>,
+};
+
+/** 守关入口：当前先统一在最北泉水附近 */
+export const CASTLE_GATES: Record<string, { zone: 'center' | 'n' | 'e' | 's' | 'w'; x: number; y: number }> = {
+    stage_01_fog_valley: { zone: 'n', x: 0, y: -110 },
+    stage_02_wind_corridor: { zone: 'n', x: 0, y: -110 },
 };

@@ -76,10 +76,13 @@ export async function addSprite(
     h: number,
     x: number,
     y: number,
+    anchorX = 0.5,
+    anchorY = 0.5,
 ): Promise<Node> {
     const node = new Node(name);
     const ui = node.addComponent(UITransform);
     ui.setContentSize(w, h);
+    ui.setAnchorPoint(anchorX, anchorY);
     const sprite = node.addComponent(Sprite);
     sprite.sizeMode = Sprite.SizeMode.CUSTOM;
     const frame = await loadFrame(path);
@@ -88,7 +91,7 @@ export async function addSprite(
     } else {
         const g = node.addComponent(Graphics);
         g.fillColor = new Color(40, 70, 66, 180);
-        g.rect(-w / 2, -h / 2, w, h);
+        g.rect(-w * anchorX, -h * anchorY, w, h);
         g.fill();
     }
     node.setPosition(x, y, 0);
@@ -114,6 +117,12 @@ export function fillBg(parent: Node, color: Color): void {
 export function addHit(parent: Node, name: string, w: number, h: number, x: number, y: number, cb: () => void): Node {
     const node = new Node(name);
     node.addComponent(UITransform).setContentSize(w, h);
+    // Cocos 3.x：纯 UITransform 透明节点经常点不到，铺一层极淡 Graphics 才能命中
+    const g = node.addComponent(Graphics);
+    // alpha 过低会被引擎优化掉点不到；略抬高保证命中
+    g.fillColor = new Color(0, 0, 0, 12);
+    g.rect(-w / 2, -h / 2, w, h);
+    g.fill();
     node.setPosition(x, y, 0);
     parent.addChild(node);
     onTap(node, cb);

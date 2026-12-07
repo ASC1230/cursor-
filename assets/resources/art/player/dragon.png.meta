@@ -42,13 +42,13 @@
         "trimThreshold": 1,
         "rotated": false,
         "offsetX": 0,
-        "offsetY": 0,
+        "offsetY": -5,
         "trimX": 0,
-        "trimY": 0,
-        "width": 1330,
-        "height": 1773,
-        "rawWidth": 1330,
-        "rawHeight": 1773,
+        "trimY": 20,
+        "width": 431,
+        "height": 738,
+        "rawWidth": 431,
+        "rawHeight": 768,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
@@ -60,17 +60,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -665,
-            -886.5,
+            -215.5,
+            -369,
             0,
-            665,
-            -886.5,
+            215.5,
+            -369,
             0,
-            -665,
-            886.5,
+            -215.5,
+            369,
             0,
-            665,
-            886.5,
+            215.5,
+            369,
             0
           ],
           "indexes": [
@@ -83,32 +83,32 @@
           ],
           "uv": [
             0,
-            1773,
-            1330,
-            1773,
+            748,
+            431,
+            748,
             0,
-            0,
-            1330,
-            0
+            10,
+            431,
+            10
           ],
           "nuv": [
             0,
-            0,
+            0.013020833333333334,
             1,
+            0.013020833333333334,
             0,
-            0,
+            0.9739583333333334,
             1,
-            1,
-            1
+            0.9739583333333334
           ],
           "minPos": [
-            -665,
-            -886.5,
+            -215.5,
+            -369,
             0
           ],
           "maxPos": [
-            665,
-            886.5,
+            215.5,
+            369,
             0
           ]
         },
@@ -128,7 +128,7 @@
   "userData": {
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "hasAlpha": false,
+    "hasAlpha": true,
     "redirect": "e3433eac-7061-4d1f-a22b-2936b13335b3@6c48a"
   }
 }

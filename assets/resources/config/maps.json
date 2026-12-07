@@ -6,7 +6,7 @@
     {
       "id": "map_fog_valley",
       "stageId": "stage_01_fog_valley",
-      "name": "雾谷入口",
+      "name": "雾灵谷",
       "width": 40,
       "height": 56,
       "palette": [
@@ -112,19 +112,6 @@
           }
         },
         {
-          "id": "poi_rescue_tuantuan",
-          "type": "rescue",
-          "name": "倒下的团团",
-          "tile": [
-            16,
-            24
-          ],
-          "required": true,
-          "payload": {
-            "heroId": "hero_tuantuan"
-          }
-        },
-        {
           "id": "poi_wood",
           "type": "material",
           "name": "风折木",
@@ -214,6 +201,84 @@
           "payload": {
             "item": "herb",
             "amount": 6
+          }
+        },
+        {
+          "id": "poi_rescue_tuantuan",
+          "type": "rescue",
+          "name": "倒下的团团",
+          "tile": [
+            16,
+            28
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_tuantuan"
+          }
+        },
+        {
+          "id": "poi_rescue_dun",
+          "type": "rescue",
+          "name": "倒下的敦",
+          "tile": [
+            8,
+            36
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_dun"
+          }
+        },
+        {
+          "id": "poi_rescue_gugu",
+          "type": "rescue",
+          "name": "倒下的咕咕",
+          "tile": [
+            30,
+            34
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_gugu"
+          }
+        },
+        {
+          "id": "poi_rescue_bengbeng",
+          "type": "rescue",
+          "name": "倒下的蹦蹦",
+          "tile": [
+            12,
+            18
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_bengbeng"
+          }
+        },
+        {
+          "id": "poi_rescue_wengweng",
+          "type": "rescue",
+          "name": "倒下的嗡嗡",
+          "tile": [
+            28,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_wengweng"
+          }
+        },
+        {
+          "id": "poi_rescue_dada",
+          "type": "rescue",
+          "name": "倒下的达达",
+          "tile": [
+            20,
+            40
+          ],
+          "required": true,
+          "payload": {
+            "heroId": "hero_dada"
           }
         }
       ],
@@ -1170,6 +1235,192 @@
       "id": "map_pupil_nest",
       "stageId": "stage_06_pupil_nest",
       "name": "瞳翼巢穴",
+      "width": 42,
+      "height": 54,
+      "palette": [
+        "nest",
+        "nameless_wall",
+        "dark"
+      ],
+      "routes": [
+        {
+          "id": "safe",
+          "focus": "names",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_1",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "clue",
+          "focus": "archive",
+          "risk": "mid",
+          "nodes": [
+            "poi_spawn",
+            "poi_wind_2",
+            "poi_castle"
+          ]
+        },
+        {
+          "id": "danger",
+          "focus": "final",
+          "risk": "high",
+          "nodes": [
+            "poi_spawn",
+            "poi_castle",
+            "poi_nest",
+            "poi_gate"
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_spawn",
+          "type": "spawn",
+          "name": "巢穴入口",
+          "tile": [
+            20,
+            48
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_hub",
+          "type": "hub",
+          "name": "无名厅",
+          "tile": [
+            20,
+            28
+          ],
+          "required": false
+        },
+        {
+          "id": "poi_wind_1",
+          "type": "clue",
+          "name": "未念完的名字",
+          "tile": [
+            8,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 1
+          }
+        },
+        {
+          "id": "poi_wind_2",
+          "type": "clue",
+          "name": "墙上的回响",
+          "tile": [
+            32,
+            34
+          ],
+          "required": false,
+          "payload": {
+            "cluePiece": 2
+          }
+        },
+        {
+          "id": "poi_herb",
+          "type": "material",
+          "name": "最后的灵草",
+          "tile": [
+            10,
+            22
+          ],
+          "required": false,
+          "payload": {
+            "item": "herb",
+            "amount": 10
+          }
+        },
+        {
+          "id": "poi_castle",
+          "type": "castle",
+          "name": "最终城堡",
+          "tile": [
+            20,
+            16
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_castle_s6"
+          }
+        },
+        {
+          "id": "poi_nest",
+          "type": "nest",
+          "name": "瞳翼完全体",
+          "tile": [
+            20,
+            8
+          ],
+          "required": true,
+          "payload": {
+            "encounterId": "enc_boss_s6"
+          }
+        },
+        {
+          "id": "poi_gate",
+          "type": "gate",
+          "name": "风重新干净的出口",
+          "tile": [
+            20,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "poi_treasure_chest",
+          "type": "treasure",
+          "name": "古木宝箱",
+          "tile": [
+            26,
+            24
+          ],
+          "required": false,
+          "payload": {
+            "item": "treasure",
+            "amount": 1
+          }
+        }
+      ],
+      "fogRegions": [
+        {
+          "id": "fog_south",
+          "rect": [
+            0,
+            36,
+            42,
+            18
+          ]
+        },
+        {
+          "id": "fog_mid",
+          "rect": [
+            0,
+            16,
+            42,
+            20
+          ]
+        },
+        {
+          "id": "fog_north",
+          "rect": [
+            0,
+            0,
+            42,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map_old_palace",
+      "stageId": "stage_07_old_palace",
+      "name": "旧日王殿",
       "width": 42,
       "height": 54,
       "palette": [

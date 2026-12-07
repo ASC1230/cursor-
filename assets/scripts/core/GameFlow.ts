@@ -17,7 +17,7 @@ export type FlowState =
     | 'Fail'
     | 'Result';
 
-export type MetaPage = 'quest' | 'achieve' | 'evolve' | 'shop' | 'role' | 'codex' | 'spirit' | 'eggs' | 'forge' | 'collection' | 'mount' | 'weapon' | 'totem' | 'skin';
+export type MetaPage = 'quest' | 'achieve' | 'evolve' | 'shop' | 'role' | 'codex' | 'spirit' | 'eggs' | 'forge' | 'collection' | 'mount' | 'weapon' | 'totem' | 'skin' | 'pet' | 'clue';
 
 export const SCENE_NAMES = {
     Boot: 'Boot',
@@ -61,6 +61,13 @@ export class GameFlow {
     static rewardGranted = false;
     static lastLoot: BattleLoot | null = null;
     static metaPage: MetaPage = 'shop';
+    /** 子页返回目标：角色图标页回到角色，其余回地图首页 */
+    static metaReturn: 'home' | MetaPage = 'home';
+    /** 探索重生点：center=地图正中；fail=守关失败回中央 */
+    static exploreSpawn: 'default' | 'center' | 'north' = 'default';
+    static exploreZone: 'center' | 'n' | 'e' | 's' | 'w' = 'center';
+    static gateReadyPromptShown = false;
+    static gateGuideActive = false;
 
     static goto(state: FlowState): void {
         this.state = state;
@@ -89,12 +96,19 @@ export class GameFlow {
         this.goto('Explore');
     }
 
+    static returnExploreCenter(): void {
+        this.exploreSpawn = 'center';
+        this.exploreZone = 'center';
+        this.goto('Explore');
+    }
+
     static startCastle(): void {
         this.goto('CastleDraft');
     }
 
-    static openMeta(page: MetaPage): void {
+    static openMeta(page: MetaPage, back: 'home' | MetaPage = 'home'): void {
         this.metaPage = page;
+        this.metaReturn = back;
         SaveManager.data.lastScene = SCENE_NAMES.Meta;
         SaveManager.write();
         director.loadScene(SCENE_NAMES.Meta);
@@ -141,6 +155,8 @@ export class GameFlow {
         this.lastBattleWon = false;
         this.rewardGranted = false;
         this.grantBattleRewards(false);
+        this.exploreSpawn = 'center';
+        this.exploreZone = 'center';
         this.goto('Fail');
     }
 }
@@ -156,15 +172,26 @@ const SCENE_CLASS: Record<string, string> = {
     Result: 'SceneShell',
 };
 
+type Startable = { start?: () => Promise<void> | void };
+
 function ensureSceneScript(scene: Node): void {
     const className = SCENE_CLASS[scene.name];
     if (!className) return;
     const canvas = scene.getChildByName('Canvas');
     if (!canvas) return;
-    const Cls = js.getClassByName(className);
+    const Cls = js.getClassByName(className) as unknown as (new () => Startable) | null;
     if (!Cls) return;
-    if (!canvas.getComponent(Cls)) {
-        canvas.addComponent(Cls);
+    const host = canvas as unknown as {
+        getComponent(c: unknown): Startable | null;
+        addComponent(c: unknown): Startable;
+    };
+    let comp = host.getComponent(Cls);
+    if (!comp) {
+        comp = host.addComponent(Cls);
+    }
+    // 运行时 addComponent 后 start 不保证触发，这里显式跑一次（组件内有 _inited 守卫）
+    if (comp && typeof comp.start === 'function') {
+        void comp.start();
     }
     if (typeof document !== 'undefined') {
         const splash = document.getElementById('splash');

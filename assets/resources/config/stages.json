@@ -93,12 +93,12 @@
       "id": "stage_01_fog_valley",
       "index": 1,
       "act": 1,
-      "name": "雾谷入口",
+      "name": "幻雾迷津",
       "mapId": "map_fog_valley",
       "unlock": {
         "type": "start"
       },
-      "style": "浓雾、窄路、青铜古门",
+      "style": "山谷风小",
       "bossId": "enemy_spike_hunter",
       "clueId": "clue_01",
       "castleEncounterId": "enc_castle_s1",
@@ -106,36 +106,24 @@
       "castleCount": 1,
       "castleHp": 100,
       "rescueHeroIds": [
-        "hero_tuantuan"
+        "hero_dun",
+        "hero_gugu",
+        "hero_bengbeng"
       ],
       "quests": [
         {
-          "id": "q_wind",
+          "id": "q_clue",
           "type": "clue",
           "required": true,
-          "count": 3,
-          "desc": "找 3 处风纹"
-        },
-        {
-          "id": "q_rescue",
-          "type": "rescue",
-          "required": true,
-          "count": 1,
-          "desc": "救团团"
+          "count": 5,
+          "desc": "收集五片线索碎片并拼图"
         },
         {
           "id": "q_castle",
           "type": "castle",
           "required": true,
           "count": 1,
-          "desc": "守 1 座城堡"
-        },
-        {
-          "id": "q_boss",
-          "type": "boss",
-          "required": true,
-          "count": 1,
-          "desc": "打棘牙猎兽"
+          "desc": "守关击退波次与首领"
         }
       ],
       "rewards": {
@@ -152,13 +140,13 @@
       "id": "stage_02_wind_corridor",
       "index": 2,
       "act": 1,
-      "name": "风廊高地",
+      "name": "紫电云崖",
       "mapId": "map_wind_corridor",
       "unlock": {
         "type": "stageClear",
         "stageId": "stage_01_fog_valley"
       },
-      "style": "高台风车、断桥分路",
+      "style": "雷雨双峰",
       "bossId": "enemy_shell_colossus",
       "clueId": "clue_02",
       "castleEncounterId": "enc_castle_s2",
@@ -214,13 +202,13 @@
       "id": "stage_03_spore_woods",
       "index": 3,
       "act": 2,
-      "name": "菌林深处",
+      "name": "涟妖海湾",
       "mapId": "map_spore_woods",
       "unlock": {
         "type": "stageClear",
         "stageId": "stage_02_wind_corridor"
       },
-      "style": "发光菌林、孢子迷雾",
+      "style": "潮光浅滩",
       "bossId": "enemy_squirrel_king",
       "clueId": "clue_03",
       "castleEncounterId": "enc_castle_s3",
@@ -275,13 +263,13 @@
       "id": "stage_04_dark_canyon",
       "index": 4,
       "act": 2,
-      "name": "暗蚀峡谷",
+      "name": "瘴雾沼泽",
       "mapId": "map_dark_canyon",
       "unlock": {
         "type": "stageClear",
         "stageId": "stage_03_spore_woods"
       },
-      "style": "暗色峡谷、光轨机关",
+      "style": "紫菌毒境",
       "bossId": "enemy_bat_king",
       "clueId": "clue_04",
       "castleEncounterId": "enc_castle_s4",
@@ -336,13 +324,13 @@
       "id": "stage_05_ruin_gate",
       "index": 5,
       "act": 3,
-      "name": "古门废墟",
+      "name": "霜鹿冰原",
       "mapId": "map_ruin_gate",
       "unlock": {
         "type": "stageClear",
         "stageId": "stage_04_dark_canyon"
       },
-      "style": "废墟、双线并进",
+      "style": "雪境灵鹿",
       "bossId": "enemy_scorpion_guard",
       "clueId": "clue_05",
       "castleEncounterId": "enc_castle_s5",
@@ -380,13 +368,57 @@
       "id": "stage_06_pupil_nest",
       "index": 6,
       "act": 3,
-      "name": "瞳翼巢穴",
+      "name": "幽冥洞窟",
       "mapId": "map_pupil_nest",
       "unlock": {
-        "type": "clues",
-        "count": 5
+        "type": "stageClear",
+        "stageId": "stage_05_ruin_gate"
       },
-      "style": "巢穴、三阶段战场",
+      "style": "暗境幽墟",
+      "bossId": "enemy_pupil_wing",
+      "clueId": "clue_06",
+      "castleEncounterId": "enc_castle_s6",
+      "bossEncounterId": "enc_boss_s6",
+      "castleCount": 1,
+      "castleHp": 200,
+      "rescueHeroIds": [],
+      "quests": [
+        {
+          "id": "q_castle",
+          "type": "castle",
+          "required": true,
+          "count": 1,
+          "desc": "守最终城堡"
+        },
+        {
+          "id": "q_boss",
+          "type": "boss",
+          "required": true,
+          "count": 1,
+          "desc": "三阶段 Boss 瞳翼完全体"
+        }
+      ],
+      "rewards": {
+        "wood": 40,
+        "ore": 40,
+        "herb": 24,
+        "gold": 200,
+        "clueId": "clue_06",
+        "gems": 8,
+        "exp": 78
+      }
+    },
+    {
+      "id": "stage_07_old_palace",
+      "index": 7,
+      "act": 3,
+      "name": "旧日王殿",
+      "mapId": "map_old_palace",
+      "unlock": {
+        "type": "stageClear",
+        "stageId": "stage_06_pupil_nest"
+      },
+      "style": "血色魔境",
       "bossId": "enemy_pupil_wing",
       "clueId": "clue_06",
       "castleEncounterId": "enc_castle_s6",

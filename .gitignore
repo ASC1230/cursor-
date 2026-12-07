@@ -22,3 +22,15 @@ node_modules/
 # WebStorm
 #//////////////////////////
 .idea/
+
+#//////////////////////////
+# Local agent / debug scraps
+#//////////////////////////
+tools/_*/
+tools/_*.py
+tools/_*.png
+tools/_*.mjs
+.cursor/
+*.log
+Thumbs.db
+Desktop.ini

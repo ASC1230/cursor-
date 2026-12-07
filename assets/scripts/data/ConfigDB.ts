@@ -159,7 +159,7 @@ export class ConfigDB {
             });
         });
         if (db.heroes.units.length !== 6) issues.push('英雄应为 6 名伙伴');
-        if (db.stages.stages.length !== 6) issues.push('章节应为 6 关');
+        if (db.stages.stages.length < 6 || db.stages.stages.length > 8) issues.push('章节数量异常');
         if (db.cards.cards.length !== 12) issues.push('卡池先按 12 张落地');
         return issues;
     }
