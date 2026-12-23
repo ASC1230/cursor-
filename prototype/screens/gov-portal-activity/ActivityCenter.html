@@ -1,0 +1,670 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>惠企活动报名与签到核销中心 - 石嘴山智慧服务门户</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility & Brand Header (Shared App Shell) -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="../gov-portal-home/ShizuishanPortalHome.html" class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">石嘴山市工业和信息化局 · 一体化惠企服务平台</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">石嘴山智慧服务门户</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs pl-gutter-md border-l border-outline-variant">
+          <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">站点切换</span>
+          <label for="site-switcher" class="sr-only">选择行政区或园区站点</label>
+          <select id="site-switcher" class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-primary focus:border-primary focus:ring-0">
+            <option value="shizuishan">石嘴山市</option>
+            <option value="dawukou">大武口区</option>
+            <option value="huinong">惠农区</option>
+            <option value="pingluo">平罗县</option>
+            <option value="gaoxinqu">石嘴山高新区</option>
+            <option value="jingkaiqu">石嘴山经开区</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">宁夏政务服务网 · 石嘴山分厅</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">政务云私有化部署</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">宁夏恒力新材料科技</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">企业中心</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-auth/UnifiedAuth.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">统一认证</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../admin-workbench/AdminWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">运营后台</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Primary Navigation Bar (Shared 8-item Nav) -->
+    <nav aria-label="主导航" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-md overflow-x-auto">
+        <ul class="flex items-center gap-gutter-xs">
+          <li>
+            <a href="../gov-portal-home/ShizuishanPortalHome.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">首页</a>
+          </li>
+          <li>
+            <a href="../gov-portal-policy/PolicyMatchDetail.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">政策服务</a>
+          </li>
+          <li>
+            <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">企业服务</a>
+          </li>
+          <li>
+            <a href="../gov-portal-supply/SupplyDemandHall.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">供需对接</a>
+          </li>
+          <li>
+            <a href="../gov-portal-digital/DigitalTransformation.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">智改数转</a>
+          </li>
+          <li>
+            <a href="../gov-portal-expert/ExpertBooking.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">专家智库</a>
+          </li>
+          <li>
+            <a href="../gov-portal-notice/PublicNotices.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md bg-primary text-on-primary font-title text-title-md whitespace-nowrap">公示公告</a>
+          </li>
+          <li>
+            <a href="../gov-portal-interact/GovInteractCenter.html" data-design-text-token="title-md" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md text-primary hover:bg-primary-container font-title text-title-md whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="title-md">政企互动&amp;智能客服</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Breadcrumb & Page Title Banner -->
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <nav aria-label="面包屑导航" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+          <a href="../gov-portal-home/ShizuishanPortalHome.html" class="hover:text-primary">门户首页</a>
+          <span>/</span>
+          <a href="../gov-portal-notice/PublicNotices.html" class="hover:text-primary">公示公告</a>
+          <span>/</span>
+          <span class="text-primary font-medium">惠企活动报名与签到核销中心</span>
+        </nav>
+        <h1 class="font-headline text-headline-lg text-on-surface">惠企活动报名与签到核销中心</h1>
+        <p class="font-body text-body-md text-on-surface-variant">覆盖政策宣讲、产业链供需对接、智改数转现场观摩与银企融资沙龙，支持在线报名、扫码签到核销及会议纪要回看。</p>
+      </div>
+      <div class="grid grid-cols-3 gap-gutter-sm shrink-0">
+        <div class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant">本月活动</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums">12 场</span>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant">累计参会企业</span>
+          <span class="font-headline text-headline-md text-tertiary tabular-nums">284 家</span>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded-sm bg-primary-container/50 border border-primary/20 flex flex-col">
+          <span class="font-label text-label-sm text-on-primary-container">我的报名</span>
+          <span id="my-enroll-count" class="font-headline text-headline-md text-primary tabular-nums">1 场</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace: Left Activity Feed (7 cols) + Right Enrollment & Check-in Console (5 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Filter & Activity Cards -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <!-- Category Tabs & Search -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="活动分类筛选">
+              <button type="button" data-cat-filter="all" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">全部活动</button>
+              <button type="button" data-cat-filter="policy" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant hover:text-primary font-label text-label-sm">政策宣讲</button>
+              <button type="button" data-cat-filter="supply" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant hover:text-primary font-label text-label-sm">供需对接</button>
+              <button type="button" data-cat-filter="digital" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant hover:text-primary font-label text-label-sm">数转观摩</button>
+              <button type="button" data-cat-filter="finance" class="cat-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant hover:text-primary font-label text-label-sm">银企融资</button>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <label for="activity-search" class="sr-only">搜索活动名称或地点</label>
+              <input id="activity-search" type="text" placeholder="搜索活动名称/园区..." class="w-48 rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Cards List -->
+        <div id="activity-list" class="flex flex-col gap-gutter-md">
+          <!-- Card 1 (Active Selected) -->
+          <article data-activity-id="act-1" data-category="policy" data-title="2026年第四批自治区专精特新申报辅导专场 市工信局" class="activity-card bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">报名中</span>
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm whitespace-nowrap">政策宣讲</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ACT-20261226</span>
+              </div>
+              <span class="font-label text-label-sm text-tertiary tabular-nums">剩余名额 18 / 60 席</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface">2026年第四批自治区“专精特新”申报辅导专场</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-label text-label-sm text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>
+                <span class="tabular-nums">2026-12-26 14:30 - 17:00</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+                <span>市工信局企业服务中心 3F 路演厅</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">apartment</span>
+                <span>主办：石嘴山市工业和信息化局</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified_user</span>
+                <span>对象：规上工业及创新型中小企业</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-activity-id="act-2" data-category="supply" data-title="石嘴山经开区碳基新材料产业链供需洽谈会 经开区" class="activity-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap">报名中</span>
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm whitespace-nowrap">供需对接</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ACT-20261228</span>
+              </div>
+              <span class="font-label text-label-sm text-tertiary tabular-nums">剩余名额 12 / 40 席</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface">石嘴山经开区碳基新材料产业链供需洽谈会</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-label text-label-sm text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>
+                <span class="tabular-nums">2026-12-28 09:30 - 12:00</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+                <span>石嘴山经开区管委会会议中心 201</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">apartment</span>
+                <span>主办：石嘴山经开区管委会</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified_user</span>
+                <span>对象：新材料上下游采购与供应企业</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-activity-id="act-3" data-category="digital" data-title="小快轻准轻量化MES进园区现场诊断观摩会 高新区" class="activity-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm whitespace-nowrap">报名中</span>
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm whitespace-nowrap">数转观摩</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ACT-20261230</span>
+              </div>
+              <span class="font-label text-label-sm text-tertiary tabular-nums">剩余名额 24 / 50 席</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface">“小快轻准”轻量化 MES 进园区现场诊断观摩会</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-label text-label-sm text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>
+                <span class="tabular-nums">2026-12-30 10:00 - 16:00</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+                <span>高新区智能制造示范车间</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">apartment</span>
+                <span>主办：市工信局数字化推进专班</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified_user</span>
+                <span>对象：装备制造、冶金化工试点企业</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 (Completed / Summary Available) -->
+          <article data-activity-id="act-4" data-category="finance" data-title="平罗工业园专精特新银企融资对接暨贴息政策宣讲会" class="activity-card bg-surface-container-lowest border border-outline-variant hover:border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm whitespace-nowrap">已结束</span>
+                <span class="px-gutter-xs py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm whitespace-nowrap">银企融资</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ACT-20261215</span>
+              </div>
+              <span class="font-label text-label-sm text-primary">纪要资料已归档</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-surface">平罗工业园“专精特新”银企融资对接暨贴息政策宣讲会</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-label text-label-sm text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>
+                <span class="tabular-nums">2026-12-15 14:00 - 16:30</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+                <span>平罗工业园区综合服务中心 2F</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Detail, Enrollment Form & Check-in Console -->
+      <aside class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md lg:sticky lg:top-6">
+        <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="detail-code" class="font-mono text-mono-sm text-primary bg-primary-container px-gutter-xs py-0.5 rounded-sm">ACT-20261226</span>
+            <span id="detail-status" class="font-label text-label-sm text-tertiary">审核通过 · 可签到</span>
+          </div>
+          <h2 id="detail-title" class="font-headline text-headline-md text-on-surface">2026年第四批自治区“专精特新”申报辅导专场</h2>
+          <p id="detail-desc" class="font-body text-body-md text-on-surface-variant">特邀自治区中小企业评审专家现场拆解创新能力、研发费用占比及主导产品细分市场证明材料规范，并提供一对一预审答疑。</p>
+        </div>
+
+        <!-- 3-Step Workflow Tabs -->
+        <div class="grid grid-cols-3 gap-gutter-xs bg-surface-container-low p-1 rounded-sm" role="tablist" aria-label="活动操作面板">
+          <button type="button" data-panel-tab="enroll" class="panel-tab-btn py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">1. 在线报名</button>
+          <button type="button" data-panel-tab="checkin" class="panel-tab-btn py-gutter-xs rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">2. 签到核销</button>
+          <button type="button" data-panel-tab="summary" class="panel-tab-btn py-gutter-xs rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">3. 纪要评价</button>
+        </div>
+
+        <!-- Panel 1: Online Enrollment -->
+        <form id="panel-enroll" class="flex flex-col gap-gutter-md">
+          <div class="p-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">活动议程安排</span>
+            <span id="detail-agenda" class="font-body text-body-md text-on-surface">14:30 签到入场 · 14:45 政策要点解读 · 15:45 财务指标实操 · 16:20 一对一预审</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="enroll-company" class="font-label text-label-sm text-on-surface">报名企业名称</label>
+            <input id="enroll-company" type="text" value="宁夏恒力新材料科技有限公司" class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="enroll-contact" class="font-label text-label-sm text-on-surface">参会联系人</label>
+              <input id="enroll-contact" type="text" value="张明远（企管部）" class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="enroll-phone" class="font-label text-label-sm text-on-surface">联系电话</label>
+              <input id="enroll-phone" type="tel" value="13995228816" class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">提交后自动生成电子签到核销码</span>
+            <button type="submit" id="submit-enroll-btn" class="px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:opacity-90 whitespace-nowrap">确认提交报名</button>
+          </div>
+          <div id="enroll-feedback" hidden class="p-gutter-sm rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+            已提交报名并自动审核通过！请切换至“2. 签到核销”查看电子入场凭证。
+          </div>
+        </form>
+
+        <!-- Panel 2: QR Check-in Verification -->
+        <div id="panel-checkin" hidden class="flex flex-col gap-gutter-md">
+          <div class="p-gutter-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-sm text-center">
+            <div class="w-32 h-32 rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[88px] text-primary" aria-hidden="true">qr_code_2</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">核销凭证：ACT-20261226-018</span>
+            <span id="checkin-badge" class="px-gutter-sm py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">待核销签到</span>
+            <span id="checkin-time" class="font-label text-label-sm text-on-surface-variant tabular-nums">签到时间：尚未核销</span>
+          </div>
+
+          <button type="button" id="simulate-checkin-btn" class="w-full py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:opacity-90">模拟现场扫码核销签到</button>
+          <p class="font-label text-label-sm text-on-surface-variant text-center">现场工作人员扫描企业二维码后，系统实时回写 `checkin_status` 与签到时间戳，并解锁会后纪要下载。</p>
+        </div>
+
+        <!-- Panel 3: Summary Files & Feedback -->
+        <div id="panel-summary" hidden class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface">活动纪要与课件资料（summary_files）</span>
+            <div class="flex flex-col divide-y divide-outline-variant border border-outline-variant rounded-sm bg-surface-container-low">
+              <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-on-surface truncate">2026专精特新申报政策要点与评分细则.pdf</span>
+                <button type="button" class="summary-dl-btn font-label text-label-sm text-primary hover:underline whitespace-nowrap">下载 (4.2MB)</button>
+              </div>
+              <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-on-surface truncate">专场现场高频答疑与材料清单汇总.pdf</span>
+                <button type="button" class="summary-dl-btn font-label text-label-sm text-primary hover:underline whitespace-nowrap">下载 (1.8MB)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="activity-feedback-input" class="font-label text-label-sm text-on-surface">参会满意度评价与诉求反馈</label>
+            <textarea id="activity-feedback-input" rows="3" placeholder="请输入对本次活动的评价或后续政策辅导需求..." class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+            <div class="flex justify-end">
+              <button type="button" id="submit-feedback-btn" class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm hover:opacity-90">提交评价</button>
+            </div>
+            <p id="feedback-saved-msg" hidden class="font-label text-label-sm text-tertiary">感谢您的反馈，评价已记录至企业服务档案。</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Government Footer (Shared App Shell) -->
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+      <div class="md:col-span-3 flex items-center gap-gutter-md bg-on-primary/10 rounded-md p-gutter-md">
+        <span class="w-14 h-14 rounded bg-surface-container-lowest text-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">qr_code_2</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">石嘴山惠企通</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">扫码关注接收推送</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary tabular-nums">联系电话：0952-2218600</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">地址：石嘴山市大武口区新区行政中心</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">主办单位：石嘴山市工业和信息化局</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">政府网站标识码：6402000037</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container tabular-nums">ICP备案号：宁ICP备2026001289号</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container tabular-nums">总访问人数：1,447,504次</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">政府网站找错</span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">适老化无障碍</span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">IPv6 支持</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var activityDetails = {
+        'act-1': {
+          code: 'ACT-20261226',
+          status: '报名中 · 可预约',
+          title: '2026年第四批自治区“专精特新”申报辅导专场',
+          desc: '特邀自治区中小企业评审专家现场拆解创新能力、研发费用占比及主导产品细分市场证明材料规范，并提供一对一预审答疑。',
+          agenda: '14:30 签到入场 · 14:45 政策要点解读 · 15:45 财务指标实操 · 16:20 一对一预审'
+        },
+        'act-2': {
+          code: 'ACT-20261228',
+          status: '报名中 · 席位紧张',
+          title: '石嘴山经开区碳基新材料产业链供需洽谈会',
+          desc: '聚焦超高功率石墨电极、碳化硅特种陶瓷与锂电负极材料本地配套需求，组织20余家链主与配套企业现场签约撮合。',
+          agenda: '09:30 签到对接 · 09:50 链主采购清单发布 · 10:30 分桌洽谈签约'
+        },
+        'act-3': {
+          code: 'ACT-20261230',
+          status: '报名中 · 免费观摩',
+          title: '“小快轻准”轻量化 MES 进园区现场诊断观摩会',
+          desc: '实地观摩高新区标杆企业车间看板与工序追溯落地效果，现场发布市级数转补贴申报操作指南。',
+          agenda: '10:00 车间实地观摩 · 11:00 服务商方案演示 · 14:30 成熟度诊断对接'
+        },
+        'act-4': {
+          code: 'ACT-20261215',
+          status: '已结束 · 纪要已归档',
+          title: '平罗工业园“专精特新”银企融资对接暨贴息政策宣讲会',
+          desc: '已完成现场14家企业授信意向摸底，相关贴息政策申报PPT与银行白名单产品目录已开放下载。',
+          agenda: '活动已圆满结束，请切换至“3. 纪要评价”下载课件资料。'
+        }
+      };
+
+      // Category & Search Filter
+      var currentCat = 'all';
+      var catBtns = document.querySelectorAll('.cat-filter-btn');
+      var cards = document.querySelectorAll('.activity-card');
+      var searchInput = document.getElementById('activity-search');
+
+      function applyFilters() {
+        var q = searchInput.value.trim();
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var title = card.getAttribute('data-title') || '';
+          var matchCat = currentCat === 'all' || cat === currentCat;
+          var matchQ = q === '' || title.indexOf(q) !== -1;
+          card.hidden = !(matchCat && matchQ);
+        });
+      }
+
+      catBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentCat = btn.getAttribute('data-cat-filter');
+          catBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('bg-surface-container-low', !active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      // Select Activity Card
+      var detailCode = document.getElementById('detail-code');
+      var detailStatus = document.getElementById('detail-status');
+      var detailTitle = document.getElementById('detail-title');
+      var detailDesc = document.getElementById('detail-desc');
+      var detailAgenda = document.getElementById('detail-agenda');
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.classList.remove('border-2', 'border-primary');
+            c.classList.add('border', 'border-outline-variant');
+          });
+          card.classList.remove('border', 'border-outline-variant');
+          card.classList.add('border-2', 'border-primary');
+
+          var id = card.getAttribute('data-activity-id');
+          var data = activityDetails[id] || activityDetails['act-1'];
+          detailCode.textContent = data.code;
+          detailStatus.textContent = data.status;
+          detailTitle.textContent = data.title;
+          detailDesc.textContent = data.desc;
+          detailAgenda.textContent = data.agenda;
+        });
+      });
+
+      // Right Console Tabs
+      var panelTabs = document.querySelectorAll('.panel-tab-btn');
+      var panels = {
+        enroll: document.getElementById('panel-enroll'),
+        checkin: document.getElementById('panel-checkin'),
+        summary: document.getElementById('panel-summary')
+      };
+
+      panelTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-panel-tab');
+          panelTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          Object.keys(panels).forEach(function (key) {
+            panels[key].hidden = key !== target;
+          });
+        });
+      });
+
+      // Enroll Submit
+      var enrollForm = document.getElementById('panel-enroll');
+      var enrollBtn = document.getElementById('submit-enroll-btn');
+      var enrollFeedback = document.getElementById('enroll-feedback');
+      var myEnrollCount = document.getElementById('my-enroll-count');
+
+      enrollForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        enrollBtn.textContent = '已报名 ✓';
+        enrollBtn.classList.remove('bg-primary');
+        enrollBtn.classList.add('bg-tertiary');
+        enrollFeedback.hidden = false;
+        myEnrollCount.textContent = '2 场';
+      });
+
+      // Simulate Check-in
+      var checkinBtn = document.getElementById('simulate-checkin-btn');
+      var checkinBadge = document.getElementById('checkin-badge');
+      var checkinTime = document.getElementById('checkin-time');
+
+      checkinBtn.addEventListener('click', function () {
+        checkinBadge.textContent = '已核销签到 ✓';
+        checkinBadge.className = 'px-gutter-sm py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm';
+        checkinTime.textContent = '签到时间：2026-12-26 14:18:32';
+        checkinBtn.textContent = '已完成现场核销';
+        checkinBtn.disabled = true;
+        checkinBtn.classList.add('opacity-60');
+      });
+
+      // Summary download & feedback
+      document.querySelectorAll('.summary-dl-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = '已开始下载 ✓';
+        });
+      });
+
+      document.getElementById('submit-feedback-btn').addEventListener('click', function () {
+        document.getElementById('feedback-saved-msg').hidden = false;
+      });
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

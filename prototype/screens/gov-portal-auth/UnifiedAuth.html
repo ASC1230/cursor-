@@ -1,0 +1,732 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一身份认证与企业入驻注册页 — 石嘴山智慧服务门户</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility & Brand Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="../gov-portal-home/ShizuishanPortalHome.html" class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">石嘴山市工业和信息化局 · 一体化惠企服务平台</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">石嘴山智慧服务门户</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs pl-gutter-md border-l border-outline-variant">
+          <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">站点切换</span>
+          <label for="site-switcher" class="sr-only">选择行政区或园区站点</label>
+          <select id="site-switcher" class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-primary focus:border-primary focus:ring-0">
+            <option value="shizuishan">石嘴山市</option>
+            <option value="dawukou">大武口区</option>
+            <option value="huinong">惠农区</option>
+            <option value="pingluo">平罗县</option>
+            <option value="gaoxinqu">石嘴山高新区</option>
+            <option value="jingkaiqu">石嘴山经开区</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">宁夏政务服务网 · 石嘴山分厅</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap">政务云私有化部署</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">访客身份 (R01)</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-home/ShizuishanPortalHome.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">返回门户首页</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <button type="button" id="open-ai-header" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">智能客服</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Primary Navigation Bar -->
+    <nav aria-label="主导航" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-md overflow-x-auto">
+        <ul class="flex items-center gap-gutter-xs">
+          <li><a href="../gov-portal-home/ShizuishanPortalHome.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">首页</a></li>
+          <li><a href="../gov-portal-policy/PolicyMatchDetail.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">政策服务</a></li>
+          <li><a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">企业服务</a></li>
+          <li><a href="../gov-portal-supply/SupplyDemandHall.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">供需对接</a></li>
+          <li><a href="../gov-portal-digital/DigitalTransformation.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">智改数转</a></li>
+          <li><a href="../gov-portal-expert/ExpertBooking.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">专家智库</a></li>
+          <li><a href="../gov-portal-notice/PublicNotices.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">公示公告</a></li>
+          <li>
+            <button type="button" id="nav-ai-btn" data-design-text-token="title-md" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md text-primary hover:bg-primary-container font-title text-title-md whitespace-nowrap transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+              <span>政企互动&amp;智能客服</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Breadcrumb -->
+    <nav aria-label="面包屑导航" class="flex items-center gap-gutter-xs text-on-surface-variant">
+      <a href="../gov-portal-home/ShizuishanPortalHome.html" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-primary">首页</a>
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">统一身份认证与入驻中心 (R01)</span>
+    </nav>
+
+    <!-- Civic Auth Banner -->
+    <section class="bg-primary text-on-primary rounded-lg p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md shadow-sm">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm whitespace-nowrap">一网通办 · 单点登录</span>
+          <span class="font-label text-label-sm text-primary-container">对接宁夏回族自治区统一身份认证平台</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary">石嘴山智慧服务门户 · 统一身份认证与主体入驻</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">支持法人统一社会信用代码认证、服务机构入库申请、行业专家资质核验及政务部门单点登录。</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-on-primary/10 font-label text-label-sm text-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+          <span>政务云国密加密传输</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Main Split Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Role Selector & Auth/Onboarding Panel -->
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Step 1: Role Selection -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. 选择您的用户角色</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">认证后自动跳转对应工作台</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="tablist" aria-label="用户角色切换">
+            <button type="button" data-role="enterprise" class="role-tab flex flex-col items-center gap-gutter-xs p-gutter-md rounded-md border-2 border-primary bg-primary-container/40 text-primary font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">domain</span>
+              <span>企业用户</span>
+              <span class="font-label text-label-sm text-on-surface-variant">R02 · 申报/画像</span>
+            </button>
+            <button type="button" data-role="provider" class="role-tab flex flex-col items-center gap-gutter-xs p-gutter-md rounded-md border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+              <span>服务机构</span>
+              <span class="font-label text-label-sm text-on-surface-variant">R03 · 接单/上架</span>
+            </button>
+            <button type="button" data-role="expert" class="role-tab flex flex-col items-center gap-gutter-xs p-gutter-md rounded-md border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">psychology</span>
+              <span>行业专家</span>
+              <span class="font-label text-label-sm text-on-surface-variant">R04 · 诊断/答疑</span>
+            </button>
+            <button type="button" data-role="gov" class="role-tab flex flex-col items-center gap-gutter-xs p-gutter-md rounded-md border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+              <span>政务管理</span>
+              <span class="font-label text-label-sm text-on-surface-variant">R05-R08 · 审核</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Toggle: Login vs Onboarding -->
+        <div class="flex items-center border-b border-outline-variant gap-gutter-lg">
+          <button type="button" id="mode-login-btn" class="pb-gutter-sm border-b-2 border-primary font-title text-title-md text-primary">账号登录 / 统一认证</button>
+          <button type="button" id="mode-register-btn" class="pb-gutter-sm border-b-2 border-transparent font-title text-title-md text-on-surface-variant hover:text-primary">新主体入驻注册</button>
+        </div>
+
+        <!-- Login Form Panel -->
+        <form id="login-panel" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center bg-surface-container-low border border-outline-variant rounded-md p-gutter-md">
+            <button type="button" id="qr-quick-login" class="md:col-span-4 flex flex-col items-center justify-center p-gutter-md bg-surface-container-lowest rounded border border-outline-variant hover:border-primary transition-colors gap-gutter-xs cursor-pointer">
+              <span class="material-symbols-outlined text-display-lg text-primary" aria-hidden="true">qr_code_2</span>
+              <span id="qr-title-text" class="font-label text-label-sm text-on-surface text-center">“我的宁夏”APP 扫码</span>
+              <span id="qr-sub-text" class="font-label text-label-sm text-tertiary">点击模拟扫码 · 免密直达</span>
+            </button>
+            <div class="md:col-span-8 flex flex-col gap-gutter-md">
+              <div>
+                <label for="login-account" id="login-account-label" class="block font-label text-label-sm text-on-surface mb-gutter-xs">统一社会信用代码 / 绑定手机号</label>
+                <input id="login-account" type="text" value="91640200MA76XXXXXX" class="w-full rounded border-outline-variant bg-surface-container-lowest font-mono text-body-md text-on-surface focus:border-primary focus:ring-0">
+              </div>
+              <div>
+                <label for="login-pwd" class="block font-label text-label-sm text-on-surface mb-gutter-xs">登录密码 / 短信验证码</label>
+                <div class="flex items-center gap-gutter-sm">
+                  <input id="login-pwd" type="password" value="••••••••••" class="flex-1 rounded border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <button type="button" id="send-otp-btn" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-primary hover:bg-primary-container whitespace-nowrap">获取验证码</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="inline-flex items-center gap-gutter-xs font-body text-body-md text-on-surface-variant">
+                  <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-0">
+                  <span id="login-sync-label">同步授权读取企业电子证照库</span>
+                </label>
+                <button type="button" id="forgot-pwd-btn" class="font-label text-label-sm text-primary hover:underline">忘记密码？</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role Auto-Redirect Route Preview -->
+          <div id="login-route-preview" class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container/40 border border-primary/20">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">alt_route</span>
+              <span id="login-role-hint" class="font-body text-body-md text-on-surface-variant">当前选择：<strong class="text-on-surface">企业用户 (R02)</strong> — 认证后自动直达 <strong class="text-primary">企业工作台</strong></span>
+            </div>
+            <span id="login-flow-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary whitespace-nowrap">画像建档 → 政策申报 → 供需对接</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs">
+            <button type="submit" id="login-submit-btn" class="px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 inline-flex items-center gap-gutter-xs">
+              <span id="login-submit-text">立即登录 → 直达企业工作台</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Registration / Onboarding Form Panel -->
+        <form id="register-panel" hidden class="flex flex-col gap-gutter-md">
+          <div class="bg-primary-container/50 border border-primary/20 rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">info</span>
+            <span id="reg-role-banner" class="font-body text-body-md text-on-primary-container">正在填报：<strong class="font-semibold">企业主体入驻与画像建档</strong>（支持营业执照 OCR 自动识别）</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div>
+              <label for="reg-name" id="reg-name-label" class="block font-label text-label-sm text-on-surface mb-gutter-xs">企业名称（与营业执照一致）</label>
+              <input id="reg-name" type="text" placeholder="例如：石嘴山新材料科技有限公司" class="w-full rounded border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div>
+              <label for="reg-code" id="reg-code-label" class="block font-label text-label-sm text-on-surface mb-gutter-xs">统一社会信用代码 / 身份证号</label>
+              <input id="reg-code" type="text" placeholder="18位统一社会信用代码" class="w-full rounded border-outline-variant bg-surface-container-low font-mono text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div>
+              <label for="reg-park" class="block font-label text-label-sm text-on-surface mb-gutter-xs">所属区县 / 产业园区</label>
+              <select id="reg-park" class="w-full rounded border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option>大武口区</option>
+                <option>惠农区</option>
+                <option>平罗县</option>
+                <option>石嘴山高新技术产业开发区</option>
+                <option>石嘴山经济技术开发区</option>
+              </select>
+            </div>
+            <div>
+              <label for="reg-sector" id="reg-sector-label" class="block font-label text-label-sm text-on-surface mb-gutter-xs">主导产业 / 专业领域</label>
+              <select id="reg-sector" class="w-full rounded border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option>新材料与新能源</option>
+                <option>高端装备制造</option>
+                <option>现代化工与精细化工</option>
+                <option>数字经济与工业互联网</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div>
+              <label for="reg-contact" class="block font-label text-label-sm text-on-surface mb-gutter-xs">经办人姓名及手机号</label>
+              <input id="reg-contact" type="text" placeholder="张伟 · 1389522XXXX" class="w-full rounded border-outline-variant bg-surface-container-low font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div>
+              <span class="block font-label text-label-sm text-on-surface mb-gutter-xs">资质证明电子件上传</span>
+              <button type="button" id="mock-upload-btn" class="w-full px-gutter-md py-gutter-sm rounded border border-dashed border-primary bg-primary-container/30 text-primary font-label text-label-sm flex items-center justify-center gap-gutter-xs hover:bg-primary-container/60">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                <span id="mock-upload-text">点击上传营业执照 / 资质证书扫描件 (PDF/JPG)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+            <button type="submit" class="px-gutter-xl py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">提交入驻审核</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Onboarding Flow & Audit Status Lookup -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <!-- Standard 3-Step Onboarding Process -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">入驻审核与赋权流程</h2>
+          <ol class="flex flex-col gap-gutter-md">
+            <li class="flex items-start gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-mono-sm inline-flex items-center justify-center shrink-0">1</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">在线填报与资质上传</span>
+                <span class="font-body text-body-md text-on-surface-variant">选择企业、服务机构或专家角色，提交信用代码与资质扫描件。</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm inline-flex items-center justify-center shrink-0">2</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">工信局 / 运营方初审（1个工作日）</span>
+                <span class="font-body text-body-md text-on-surface-variant">政务审核员核验工商及行业资质，自动生成企业初始画像标签。</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-sm inline-flex items-center justify-center shrink-0">3</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">赋权开通对应角色工作台</span>
+                <span class="font-body text-body-md text-on-surface-variant">短信与“石嘴山惠企通”微信同步通知，解锁免申即享、接单或诊断权限。</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Audit Status Lookup Card -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">入驻审核进度查询</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">实时同步</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <label for="audit-query-input" class="sr-only">输入信用代码或手机号查询</label>
+            <input id="audit-query-input" type="text" value="91640200MA76XXXXXX" class="flex-1 rounded border-outline-variant bg-surface-container-low font-mono text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <button type="button" id="audit-query-btn" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">查询</button>
+          </div>
+          <div id="audit-result-card" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface">宁夏恒力新材料科技有限公司</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">已通过 · 已赋权</span>
+            </div>
+            <span class="font-body text-body-md text-on-surface-variant">角色：企业用户 (R02) · 所属园区：石嘴山经开区</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">审核时间：2026-12-20 15:42 · 审核员：石嘴山市工信局运行科</span>
+          </div>
+        </div>
+
+        <!-- Quick Workbench Entry Preview -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">各角色工作台直达入口（演示通道）</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low hover:border-primary font-label text-label-sm text-on-surface flex items-center justify-between">
+              <span>企业工作台 (R02)</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">open_in_new</span>
+            </a>
+            <a href="../gov-portal-provider/ProviderWorkbench.html" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low hover:border-primary font-label text-label-sm text-on-surface flex items-center justify-between">
+              <span>服务机构工作台 (R03)</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">open_in_new</span>
+            </a>
+            <a href="../gov-portal-expert-workbench/ExpertWorkbench.html" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low hover:border-primary font-label text-label-sm text-on-surface flex items-center justify-between">
+              <span>专家工作台 (R04)</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">open_in_new</span>
+            </a>
+            <a href="../admin-workbench/AdminWorkbench.html" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low hover:border-primary font-label text-label-sm text-on-surface flex items-center justify-between">
+              <span>运营管理后台 (R05-R08)</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Government Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant mt-section">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">石嘴山市工业和信息化局 · 智慧服务门户与惠企信息智能推送平台</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">主办单位：石嘴山市工业和信息化局 | 咨询服务热线：0952-2218600 | 宁ICP备2026000812号</span>
+      </div>
+      <a href="../mobile-wechat-push/WeChatPolicyPush.html" class="flex items-center gap-gutter-md bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-sm hover:border-primary">
+        <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">qr_code_2</span>
+        <span class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface">石嘴山惠企通</span>
+          <span class="font-label text-label-sm text-on-surface-variant">微信扫一扫 · 政策实时推送</span>
+        </span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Fixed Right-Edge Service Dock -->
+  <aside aria-label="快捷服务工具栏" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col">
+    <div class="bg-primary text-on-primary rounded-l-md shadow-lg flex flex-col overflow-hidden border border-r-0 border-outline-variant">
+      <button type="button" id="dock-ai-btn" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs hover:bg-on-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <span class="font-label text-label-sm">智能客服</span>
+      </button>
+      <a href="../mobile-wechat-push/WeChatPolicyPush.html" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs border-t border-on-primary/15 hover:bg-on-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code</span>
+        <span class="font-label text-label-sm">微信推送</span>
+      </a>
+      <a href="../gov-portal-home/ShizuishanPortalHome.html#service-zone" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs border-t border-on-primary/15 hover:bg-on-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        <span class="font-label text-label-sm">我要查</span>
+      </a>
+      <a href="../gov-portal-policy/PolicyMatchDetail.html" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs border-t border-on-primary/15 hover:bg-on-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+        <span class="font-label text-label-sm">我要办</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Auto-Redirect Progress Modal -->
+  <div id="redirect-modal" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="redirect-modal-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-primary-container text-primary inline-flex items-center justify-center">
+            <span id="redirect-role-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">domain</span>
+          </span>
+          <div class="flex flex-col">
+            <h3 id="redirect-modal-title" class="font-headline text-headline-md text-on-surface">统一身份认证通过</h3>
+            <span id="redirect-role-subtitle" class="font-label text-label-sm text-primary">企业用户 (R02) · 宁夏恒力新材料科技</span>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">国密鉴权</span>
+      </div>
+
+      <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between font-label text-label-sm">
+          <span class="text-on-surface-variant">目标工作台：</span>
+          <span id="redirect-target-name" class="text-primary font-semibold">企业工作台（画像与申报中心）</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+          <div id="redirect-progress-bar" class="h-full bg-primary transition-all duration-300" style="width: 15%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs font-label text-label-sm">
+          <span id="step-1-badge" class="text-primary flex items-center gap-1"><span class="material-symbols-outlined text-title-md">check_circle</span>身份核验</span>
+          <span id="step-2-badge" class="text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-title-md">sync</span>权限加载</span>
+          <span id="step-3-badge" class="text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-title-md">arrow_circle_right</span>直达跳转</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-gutter-xs">
+        <span id="redirect-countdown-text" class="font-body text-body-md text-on-surface-variant tabular-nums">将在 1.2 秒后自动跳转...</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="cancel-redirect-btn" class="px-gutter-md py-gutter-xs rounded border border-outline-variant font-label text-label-sm text-on-surface-variant hover:bg-surface-container-low">取消</button>
+          <a id="direct-jump-link" href="../gov-portal-enterprise/EnterpriseWorkbench.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">立即进入</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed bottom-5 right-5 z-50 px-gutter-md py-gutter-sm rounded-md bg-on-surface text-surface-container-lowest font-label text-label-lg shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-success-container" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">操作成功</span>
+  </div>
+
+  <script>
+    (function () {
+      var selectedRole = 'enterprise';
+      var redirectTimer = null;
+      var roleConfig = {
+        enterprise: {
+          label: '企业用户 (R02)',
+          icon: 'domain',
+          targetName: '企业工作台（画像与申报中心）',
+          target: '../gov-portal-enterprise/EnterpriseWorkbench.html',
+          flowHint: '画像建档 → 政策申报 → 供需对接',
+          accountLabel: '统一社会信用代码 / 绑定手机号',
+          accountValue: '91640200MA76XXXXXX',
+          orgName: '宁夏恒力新材料科技',
+          qrTitle: '“我的宁夏”APP 扫码',
+          qrSub: '点击模拟扫码 · 免密直达',
+          syncLabel: '同步授权读取企业电子证照库',
+          submitText: '立即登录 → 直达企业工作台',
+          regBanner: '正在填报：<strong class="font-semibold">企业主体入驻与画像建档</strong>（支持营业执照 OCR 自动识别）',
+          nameLabel: '企业名称（与营业执照一致）',
+          codeLabel: '统一社会信用代码',
+          sectorLabel: '主导产业标签'
+        },
+        provider: {
+          label: '服务机构 (R03)',
+          icon: 'hub',
+          targetName: '服务机构工作台（方案上架与接单）',
+          target: '../gov-portal-provider/ProviderWorkbench.html',
+          flowHint: '方案上架 → 揭榜接单 → 服务交付',
+          accountLabel: '服务机构信用代码 / 机构账号',
+          accountValue: '91640200MA77SERVICE',
+          orgName: '宁夏智联工业互联网研究院',
+          qrTitle: '法人电子印章 / 扫码认证',
+          qrSub: '点击模拟扫码 · 直达机构台',
+          syncLabel: '同步加载服务机构入库资质与案例库',
+          submitText: '立即登录 → 直达服务机构工作台',
+          regBanner: '正在填报：<strong class="font-semibold">数字化与专业服务机构入库申请</strong>（需附服务案例）',
+          nameLabel: '服务机构全称',
+          codeLabel: '机构统一社会信用代码',
+          sectorLabel: '核心服务能力领域'
+        },
+        expert: {
+          label: '行业专家 (R04)',
+          icon: 'psychology',
+          targetName: '专家工作台（诊断排班与答疑）',
+          target: '../gov-portal-expert-workbench/ExpertWorkbench.html',
+          flowHint: '预约接诊 → 企业诊断 → 报告归档',
+          accountLabel: '专家智库编号 / 绑定手机号',
+          accountValue: 'EXP-NX-2026-018',
+          orgName: '王建国（高端装备制造首席专家）',
+          qrTitle: '专家智库微信扫码登录',
+          qrSub: '点击模拟扫码 · 直达专家台',
+          syncLabel: '同步加载专家排班表与历史诊断记录',
+          submitText: '立即登录 → 直达专家工作台',
+          regBanner: '正在填报：<strong class="font-semibold">智改数转与行业专家入库认证</strong>（需附职称证明）',
+          nameLabel: '专家姓名及所在单位',
+          codeLabel: '身份证号 / 专家证书编号',
+          sectorLabel: '擅长诊断与研究方向'
+        },
+        gov: {
+          label: '政务管理 (R05-R08)',
+          icon: 'admin_panel_settings',
+          targetName: '政府运营管理后台工作台',
+          target: '../admin-workbench/AdminWorkbench.html',
+          flowHint: 'Flowable 审核 → 精准推送 → 成效驾驶舱',
+          accountLabel: '政务人员工号 / CA 证书号',
+          accountValue: 'GOV-SZS-GXJ-006',
+          orgName: '石嘴山市工信局（运行监测科）',
+          qrTitle: '政务微信 / CA 证书扫码',
+          qrSub: '点击模拟扫码 · 直达管理后台',
+          syncLabel: '启用政务云等保三级操作审计追踪',
+          submitText: '立即登录 → 直达政府管理后台',
+          regBanner: '政务部门账号由石嘴山市大数据局统一分配，请使用政务微信或 CA 证书登录。',
+          nameLabel: '政务部门 / 科室名称',
+          codeLabel: '政务人员工号',
+          sectorLabel: '管理职责范围'
+        }
+      };
+
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.hidden = false;
+        clearTimeout(window.__authToast);
+        window.__authToast = setTimeout(function () { toast.hidden = true; }, 3000);
+      }
+
+      function selectRole(roleKey) {
+        if (!roleConfig[roleKey]) return;
+        selectedRole = roleKey;
+        document.querySelectorAll('.role-tab').forEach(function (b) {
+          if (b.dataset.role === roleKey) {
+            b.className = 'role-tab flex flex-col items-center gap-gutter-xs p-gutter-md rounded-md border-2 border-primary bg-primary-container/40 text-primary font-label text-label-lg transition-colors';
+          } else {
+            b.className = 'role-tab flex flex-col items-center gap-gutter-xs p-gutter-md rounded-md border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary font-label text-label-lg transition-colors';
+          }
+        });
+        var cfg = roleConfig[selectedRole];
+        document.getElementById('login-account-label').textContent = cfg.accountLabel;
+        document.getElementById('login-account').value = cfg.accountValue;
+        document.getElementById('qr-title-text').textContent = cfg.qrTitle;
+        document.getElementById('qr-sub-text').textContent = cfg.qrSub;
+        document.getElementById('login-sync-label').textContent = cfg.syncLabel;
+        document.getElementById('login-role-hint').innerHTML = '当前选择：<strong class="text-on-surface">' + cfg.label + '</strong> — 认证后自动直达 <strong class="text-primary">' + cfg.targetName + '</strong>';
+        document.getElementById('login-flow-badge').textContent = cfg.flowHint;
+        document.getElementById('login-submit-text').textContent = cfg.submitText;
+        document.getElementById('reg-role-banner').innerHTML = cfg.regBanner;
+        document.getElementById('reg-name-label').textContent = cfg.nameLabel;
+        document.getElementById('reg-code-label').textContent = cfg.codeLabel;
+        document.getElementById('reg-sector-label').textContent = cfg.sectorLabel;
+      }
+
+      function startAutoRedirect() {
+        var cfg = roleConfig[selectedRole];
+        var modal = document.getElementById('redirect-modal');
+        document.getElementById('redirect-role-icon').textContent = cfg.icon;
+        document.getElementById('redirect-role-subtitle').textContent = cfg.label + ' · ' + cfg.orgName;
+        document.getElementById('redirect-target-name').textContent = cfg.targetName;
+        document.getElementById('direct-jump-link').href = cfg.target;
+        document.getElementById('redirect-progress-bar').style.width = '25%';
+        document.getElementById('step-2-badge').className = 'text-on-surface-variant flex items-center gap-1';
+        document.getElementById('step-3-badge').className = 'text-on-surface-variant flex items-center gap-1';
+        document.getElementById('redirect-countdown-text').textContent = '正在加载角色权限，1.2 秒后自动跳转...';
+        modal.hidden = false;
+
+        clearTimeout(redirectTimer);
+        setTimeout(function () {
+          document.getElementById('redirect-progress-bar').style.width = '68%';
+          document.getElementById('step-2-badge').className = 'text-primary flex items-center gap-1';
+        }, 350);
+        setTimeout(function () {
+          document.getElementById('redirect-progress-bar').style.width = '100%';
+          document.getElementById('step-3-badge').className = 'text-primary flex items-center gap-1';
+          document.getElementById('redirect-countdown-text').textContent = '权限就绪，正在直达工作台...';
+        }, 800);
+        redirectTimer = setTimeout(function () {
+          window.location.href = cfg.target;
+        }, 1250);
+      }
+
+      document.querySelectorAll('.role-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectRole(btn.dataset.role); });
+      });
+
+      // Support ?role=enterprise|provider|expert|gov pre-selection
+      var params = new URLSearchParams(window.location.search);
+      var qRole = params.get('role');
+      if (qRole && roleConfig[qRole]) {
+        selectRole(qRole);
+      }
+
+      var loginBtn = document.getElementById('mode-login-btn');
+      var regBtn = document.getElementById('mode-register-btn');
+      var loginPanel = document.getElementById('login-panel');
+      var regPanel = document.getElementById('register-panel');
+
+      loginBtn.addEventListener('click', function () {
+        loginPanel.hidden = false;
+        regPanel.hidden = true;
+        loginBtn.className = 'pb-gutter-sm border-b-2 border-primary font-title text-title-md text-primary';
+        regBtn.className = 'pb-gutter-sm border-b-2 border-transparent font-title text-title-md text-on-surface-variant hover:text-primary';
+      });
+
+      regBtn.addEventListener('click', function () {
+        loginPanel.hidden = true;
+        regPanel.hidden = false;
+        regBtn.className = 'pb-gutter-sm border-b-2 border-primary font-title text-title-md text-primary';
+        loginBtn.className = 'pb-gutter-sm border-b-2 border-transparent font-title text-title-md text-on-surface-variant hover:text-primary';
+      });
+
+      document.getElementById('send-otp-btn').addEventListener('click', function () {
+        showToast('短信验证码已发送至绑定手机（演示码：884210）');
+      });
+
+      document.getElementById('mock-upload-btn').addEventListener('click', function () {
+        document.getElementById('mock-upload-text').textContent = '已上传：营业执照及资质证明_已核验.pdf (1.4 MB)';
+        showToast('资质扫描件已上传并完成 OCR 预识别');
+      });
+
+      document.getElementById('qr-quick-login').addEventListener('click', startAutoRedirect);
+
+      loginPanel.addEventListener('submit', function (e) {
+        e.preventDefault();
+        startAutoRedirect();
+      });
+
+      document.getElementById('cancel-redirect-btn').addEventListener('click', function () {
+        clearTimeout(redirectTimer);
+        document.getElementById('redirect-modal').hidden = true;
+        showToast('已取消自动跳转，可继续切换角色');
+      });
+
+      regPanel.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showToast('入驻申请已提交至石嘴山市工信局初审队列（预计1个工作日完成）');
+      });
+
+      document.getElementById('audit-query-btn').addEventListener('click', function () {
+        showToast('已刷新最新入驻审核状态');
+      });
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

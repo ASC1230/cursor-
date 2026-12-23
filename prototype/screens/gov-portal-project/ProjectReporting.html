@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业项目填报与月度投资进度报送 - 石嘴山智慧服务门户</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility & Brand Header (Shared App Shell) -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="../gov-portal-home/ShizuishanPortalHome.html" class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">石嘴山市工业和信息化局 · 一体化惠企服务平台</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">石嘴山智慧服务门户</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs pl-gutter-md border-l border-outline-variant">
+          <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">站点切换</span>
+          <label for="site-switcher" class="sr-only">选择行政区或园区站点</label>
+          <select id="site-switcher" class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-primary focus:border-primary focus:ring-0">
+            <option value="shizuishan">石嘴山市</option>
+            <option value="dawukou">大武口区</option>
+            <option value="huinong">惠农区</option>
+            <option value="pingluo">平罗县</option>
+            <option value="gaoxinqu">石嘴山高新区</option>
+            <option value="jingkaiqu">石嘴山经开区</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">宁夏政务服务网 · 石嘴山分厅</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">政务云私有化部署</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">宁夏恒力新材料科技</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">企业中心</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-auth/UnifiedAuth.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">统一认证</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../admin-workbench/AdminWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">运营后台</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Primary Navigation Bar (Shared 8-item Nav) -->
+    <nav aria-label="主导航" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-md overflow-x-auto">
+        <ul class="flex items-center gap-gutter-xs">
+          <li>
+            <a href="../gov-portal-home/ShizuishanPortalHome.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">首页</a>
+          </li>
+          <li>
+            <a href="../gov-portal-policy/PolicyMatchDetail.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">政策服务</a>
+          </li>
+          <li>
+            <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md bg-primary text-on-primary font-title text-title-md whitespace-nowrap">企业服务</a>
+          </li>
+          <li>
+            <a href="../gov-portal-supply/SupplyDemandHall.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">供需对接</a>
+          </li>
+          <li>
+            <a href="../gov-portal-digital/DigitalTransformation.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">智改数转</a>
+          </li>
+          <li>
+            <a href="../gov-portal-expert/ExpertBooking.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">专家智库</a>
+          </li>
+          <li>
+            <a href="../gov-portal-notice/PublicNotices.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">公示公告</a>
+          </li>
+          <li>
+            <a href="../gov-portal-interact/GovInteractCenter.html" data-design-text-token="title-md" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md text-primary hover:bg-primary-container font-title text-title-md whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="title-md">政企互动&amp;智能客服</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Top Header & KPI Strip -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <nav aria-label="面包屑导航" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+          <a href="../gov-portal-home/ShizuishanPortalHome.html" class="hover:text-primary">门户首页</a>
+          <span>/</span>
+          <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" class="hover:text-primary">企业工作台</a>
+          <span>/</span>
+          <span class="text-primary font-medium">项目填报与月度投资进度报送</span>
+        </nav>
+        <h1 class="font-headline text-headline-lg text-on-surface">重点工业项目填报与月度投资进度报送</h1>
+        <p class="font-body text-body-md text-on-surface-variant">对接市工信局工业技改与重点项目库，支持企业在线维护项目台账、按月报送投资完成额及形象进度。</p>
+      </div>
+      <div class="grid grid-cols-3 gap-gutter-sm shrink-0">
+        <div class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant">在建入库项目</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums">2 项</span>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant">计划总投资</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">8,500 万</span>
+        </div>
+        <div class="px-gutter-md py-gutter-sm rounded-sm bg-primary-container/50 border border-primary/20 flex flex-col">
+          <span class="font-label text-label-sm text-on-primary-container">本月待报送</span>
+          <span id="pending-report-count" class="font-headline text-headline-md text-primary tabular-nums">1 项</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace: Left Project List & History (6 cols) + Right Monthly Report Form (6 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Project Ledger (rpt_project) & Monthly History -->
+      <section class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">企业入库项目台账（rpt_project）</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">点击项目切换右侧月报填报</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Project 1 (Selected) -->
+            <article data-proj-id="p1" class="proj-card p-gutter-md rounded-sm border-2 border-primary bg-surface-container-lowest flex flex-col gap-gutter-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-primary tabular-nums">PRJ-2026-0418</span>
+                <span id="p1-badge" class="px-gutter-xs py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm whitespace-nowrap">2026-12 待报送</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">年产2万吨锂电负极用超高功率石墨电极技改项目</h3>
+              <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs font-label text-label-sm text-on-surface-variant tabular-nums">
+                <span>计划投资：5,200 万元</span>
+                <span id="p1-total-text">累计完成：3,480 万元</span>
+                <span id="p1-pct-text" class="text-primary font-medium">完成率：66.9%</span>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-proj-id="p2" class="proj-card p-gutter-md rounded-sm border border-outline-variant hover:border-primary bg-surface-container-lowest flex flex-col gap-gutter-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PRJ-2026-0702</span>
+                <span id="p2-badge" class="px-gutter-xs py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap">2026-12 已审核</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">智能化碳化硅微粉生产线扩建及MES改造项目</h3>
+              <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs font-label text-label-sm text-on-surface-variant tabular-nums">
+                <span>计划投资：3,300 万元</span>
+                <span>累计完成：2,840 万元</span>
+                <span class="text-tertiary font-medium">完成率：86.1%</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Monthly Reporting History Table -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">近3期月度投资报送记录（rpt_investment）</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-xs pr-gutter-sm">报送月份</th>
+                  <th class="py-gutter-xs pr-gutter-sm">当月完成(万)</th>
+                  <th class="py-gutter-xs pr-gutter-sm">累计投资(万)</th>
+                  <th class="py-gutter-xs">审核状态</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody" class="divide-y divide-outline-variant font-body text-body-md tabular-nums">
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm font-mono text-mono-sm">2026-11</td>
+                  <td class="py-gutter-sm pr-gutter-sm">420.0</td>
+                  <td class="py-gutter-sm pr-gutter-sm">3,480.0</td>
+                  <td class="py-gutter-sm"><span class="px-gutter-xs py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">已入库归档</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm font-mono text-mono-sm">2026-10</td>
+                  <td class="py-gutter-sm pr-gutter-sm">510.0</td>
+                  <td class="py-gutter-sm pr-gutter-sm">3,060.0</td>
+                  <td class="py-gutter-sm"><span class="px-gutter-xs py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">已入库归档</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm font-mono text-mono-sm">2026-09</td>
+                  <td class="py-gutter-sm pr-gutter-sm">380.0</td>
+                  <td class="py-gutter-sm pr-gutter-sm">2,550.0</td>
+                  <td class="py-gutter-sm"><span class="px-gutter-xs py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">已入库归档</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Monthly Progress & Investment Form (rpt_monthly + rpt_investment) -->
+      <section class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <div class="flex flex-col">
+            <h2 id="form-proj-title" class="font-headline text-headline-md text-on-surface">年产2万吨锂电负极用超高功率石墨电极技改项目</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">填报月度：2026年12月 · 报送截止：2026-12-31</span>
+          </div>
+        </div>
+
+        <form id="monthly-report-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="report-month" class="font-label text-label-sm text-on-surface">报送期别（report_month）</label>
+              <select id="report-month" class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                <option value="2026-12">2026-12（本月报送）</option>
+                <option value="2026-11">2026-11（已归档）</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="monthly-invest" class="font-label text-label-sm text-on-surface">本月完成投资（万元）</label>
+              <input id="monthly-invest" type="number" value="460" min="0" step="10" class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Auto-calculated Investment Summary -->
+          <div class="p-gutter-md rounded-sm bg-primary-container/40 border border-primary/20 grid grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-primary-container">上月累计</span>
+              <span id="calc-prev" class="font-mono text-title-md text-on-surface tabular-nums">3,480 万</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-primary-container">报送后累计</span>
+              <span id="calc-total" class="font-mono text-title-md text-primary font-semibold tabular-nums">3,940 万</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-primary-container">预计总完成率</span>
+              <span id="calc-pct" class="font-mono text-title-md text-tertiary font-semibold tabular-nums">75.8%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="monthly-progress" class="font-label text-label-sm text-on-surface">本月形象进度与建设情况（monthly_progress）</label>
+            <textarea id="monthly-progress" rows="3" class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">2#石墨化炉主体及配套余热回收装置已吊装就位，正在进行高压配电室电缆敷设与PLC集控系统联调，预计下月进入单机试车。</textarea>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="update-content" class="font-label text-label-sm text-on-surface">需协调事项或要素保障需求（选填）</label>
+            <input id="update-content" type="text" placeholder="如：新增用电增容审批协调、技改贴息政策咨询等" class="rounded-sm border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" class="font-label text-label-sm text-primary hover:underline">← 返回企业工作台</a>
+            <button type="submit" id="submit-report-btn" class="px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:opacity-90 whitespace-nowrap">提交本月投资进度</button>
+          </div>
+
+          <div id="report-toast" hidden class="p-gutter-sm rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+            2026-12 月度投资进度已报送至市工信局运行监测科，累计投资台账已实时更新！
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Government Footer (Shared App Shell) -->
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+      <div class="md:col-span-3 flex items-center gap-gutter-md bg-on-primary/10 rounded-md p-gutter-md">
+        <span class="w-14 h-14 rounded bg-surface-container-lowest text-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">qr_code_2</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">石嘴山惠企通</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">扫码关注接收推送</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary tabular-nums">联系电话：0952-2218600</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">地址：石嘴山市大武口区新区行政中心</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">主办单位：石嘴山市工业和信息化局</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">政府网站标识码：6402000037</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container tabular-nums">ICP备案号：宁ICP备2026001289号</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container tabular-nums">总访问人数：1,447,504次</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">政府网站找错</span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">适老化无障碍</span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">IPv6 支持</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var projects = {
+        p1: { title: '年产2万吨锂电负极用超高功率石墨电极技改项目', plan: 5200, prev: 3480 },
+        p2: { title: '智能化碳化硅微粉生产线扩建及MES改造项目', plan: 3300, prev: 2840 }
+      };
+      var activeId = 'p1';
+
+      var projCards = document.querySelectorAll('.proj-card');
+      var formTitle = document.getElementById('form-proj-title');
+      var monthlyInput = document.getElementById('monthly-invest');
+      var calcPrev = document.getElementById('calc-prev');
+      var calcTotal = document.getElementById('calc-total');
+      var calcPct = document.getElementById('calc-pct');
+
+      function updateCalc() {
+        var p = projects[activeId];
+        var m = parseFloat(monthlyInput.value) || 0;
+        var total = p.prev + m;
+        var pct = Math.min(100, (total / p.plan) * 100).toFixed(1);
+        calcPrev.textContent = p.prev.toLocaleString() + ' 万';
+        calcTotal.textContent = total.toLocaleString() + ' 万';
+        calcPct.textContent = pct + '%';
+      }
+
+      projCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          projCards.forEach(function (c) {
+            c.classList.remove('border-2', 'border-primary');
+            c.classList.add('border', 'border-outline-variant');
+          });
+          card.classList.remove('border', 'border-outline-variant');
+          card.classList.add('border-2', 'border-primary');
+          activeId = card.getAttribute('data-proj-id');
+          formTitle.textContent = projects[activeId].title;
+          updateCalc();
+        });
+      });
+
+      monthlyInput.addEventListener('input', updateCalc);
+
+      var form = document.getElementById('monthly-report-form');
+      var submitBtn = document.getElementById('submit-report-btn');
+      var toast = document.getElementById('report-toast');
+      var historyTbody = document.getElementById('history-tbody');
+      var pendingCount = document.getElementById('pending-report-count');
+      var p1Badge = document.getElementById('p1-badge');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var m = parseFloat(monthlyInput.value) || 0;
+        var total = projects[activeId].prev + m;
+
+        submitBtn.textContent = '已报送 ✓';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-60');
+        toast.hidden = false;
+        pendingCount.textContent = '0 项';
+
+        if (activeId === 'p1') {
+          p1Badge.textContent = '2026-12 已报送';
+          p1Badge.className = 'px-gutter-xs py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap';
+          document.getElementById('p1-total-text').textContent = '累计完成：' + total.toLocaleString() + ' 万元';
+          document.getElementById('p1-pct-text').textContent = '完成率：' + Math.min(100, (total / 5200) * 100).toFixed(1) + '%';
+        }
+
+        var row = document.createElement('tr');
+        row.innerHTML = '<td class="py-gutter-sm pr-gutter-sm font-mono text-mono-sm">2026-12</td>' +
+          '<td class="py-gutter-sm pr-gutter-sm">' + m.toFixed(1) + '</td>' +
+          '<td class="py-gutter-sm pr-gutter-sm">' + total.toLocaleString() + '.0</td>' +
+          '<td class="py-gutter-sm"><span class="px-gutter-xs py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">待核验入库</span></td>';
+        historyTbody.insertBefore(row, historyTbody.firstChild);
+      });
+
+      updateCalc();
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

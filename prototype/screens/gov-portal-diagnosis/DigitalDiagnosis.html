@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业智改数转在线诊断与评估报告 — 石嘴山智慧服务门户</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility & Brand Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="../gov-portal-home/ShizuishanPortalHome.html" class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">石嘴山市工业和信息化局 · 一体化惠企服务平台</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">石嘴山智慧服务门户</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs pl-gutter-md border-l border-outline-variant">
+          <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">站点切换</span>
+          <label for="site-switcher" class="sr-only">选择行政区或园区站点</label>
+          <select id="site-switcher" class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-primary focus:border-primary focus:ring-0">
+            <option value="shizuishan">石嘴山市</option>
+            <option value="dawukou">大武口区</option>
+            <option value="huinong">惠农区</option>
+            <option value="pingluo">平罗县</option>
+            <option value="gaoxinqu">石嘴山高新区</option>
+            <option value="jingkaiqu">石嘴山经开区</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">宁夏政务服务网 · 石嘴山分厅</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap">政务云私有化部署</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">宁夏恒力新材料科技</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">企业中心</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-auth/UnifiedAuth.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">切换角色</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../admin-workbench/AdminWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">运营后台</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Primary Navigation Bar (智改数转 Active) -->
+    <nav aria-label="主导航" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-md overflow-x-auto">
+        <ul class="flex items-center gap-gutter-xs">
+          <li><a href="../gov-portal-home/ShizuishanPortalHome.html" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">首页</a></li>
+          <li><a href="../gov-portal-policy/PolicyMatchDetail.html" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">政策服务</a></li>
+          <li><a href="../gov-portal-enterprise/EnterpriseWorkbench.html" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">企业服务</a></li>
+          <li><a href="../gov-portal-supply/SupplyDemandHall.html" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">供需对接</a></li>
+          <li><a href="../gov-portal-digital/DigitalTransformation.html" class="inline-flex items-center px-gutter-lg py-gutter-md bg-primary text-on-primary font-title text-title-md whitespace-nowrap">智改数转</a></li>
+          <li><a href="../gov-portal-expert/ExpertBooking.html" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">专家智库</a></li>
+          <li><a href="../gov-portal-notice/PublicNotices.html" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors">公示公告</a></li>
+          <li>
+            <a href="../gov-portal-interact/GovInteractCenter.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md text-primary hover:bg-primary-container font-title text-title-md whitespace-nowrap transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+              <span>政企互动&amp;智能客服</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Breadcrumb -->
+    <nav aria-label="面包屑导航" class="flex items-center gap-gutter-xs text-on-surface-variant">
+      <a href="../gov-portal-home/ShizuishanPortalHome.html" class="font-label text-label-sm hover:text-primary">首页</a>
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+      <a href="../gov-portal-digital/DigitalTransformation.html" class="font-label text-label-sm hover:text-primary">智改数转专区</a>
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+      <span class="font-label text-label-sm text-primary">在线诊断与成熟度评估报告</span>
+    </nav>
+
+    <!-- Diagnosis Process Stepper -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-primary-container/50 border border-primary/20">
+          <span class="w-6 h-6 rounded-sm bg-primary text-on-primary font-mono text-mono-sm inline-flex items-center justify-center shrink-0">1</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-primary">企业在线自评</span>
+            <span class="font-label text-label-sm text-on-surface-variant">5 维数字化能力填报</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+          <span class="w-6 h-6 rounded-sm bg-surface-container-high text-on-surface font-mono text-mono-sm inline-flex items-center justify-center shrink-0">2</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-surface">生成诊断报告</span>
+            <span class="font-label text-label-sm text-on-surface-variant">对标国家智能制造标准</span>
+          </div>
+        </div>
+        <a href="../gov-portal-expert/ExpertBooking.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors">
+          <span class="w-6 h-6 rounded-sm bg-surface-container-high text-on-surface font-mono text-mono-sm inline-flex items-center justify-center shrink-0">3</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-surface">专家入企复核</span>
+            <span class="font-label text-label-sm text-primary">预约智库专家 →</span>
+          </div>
+        </a>
+        <a href="../gov-portal-supply/SupplyDemandHall.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors">
+          <span class="w-6 h-6 rounded-sm bg-surface-container-high text-on-surface font-mono text-mono-sm inline-flex items-center justify-center shrink-0">4</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-surface">匹配方案与补贴</span>
+            <span class="font-label text-label-sm text-primary">对接服务商 / 申领券 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Split: Self-Assessment Form + Live Report -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: 5-Dimension Questionnaire -->
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">制造业数字化转型成熟度自评问卷</h1>
+            <p class="font-body text-body-md text-on-surface-variant">参考《智能制造能力成熟度模型》(GB/T 39116)，勾选当前车间实际现状即可实时生成诊断处方。</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap">免费公益诊断</span>
+        </div>
+
+        <form id="diagnosis-form" class="flex flex-col gap-gutter-md">
+          <!-- Dim 1 -->
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+            <label for="dim-1" class="font-title text-title-md text-on-surface">1. 生产设备数字化与联网水平（权重 25%）</label>
+            <select id="dim-1" class="dim-select w-full rounded-sm border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="40">L1 规划级：主要为单机人工操作，设备未联网采集数据</option>
+              <option value="65" selected>L2 规范级：关键数控设备已联网，实现局部运行状态监控</option>
+              <option value="85">L3 集成级：80%以上设备接入工业互联网平台，实现实时数采</option>
+              <option value="95">L4 优化级：全面实现设备预测性维护与工艺参数自动寻优</option>
+            </select>
+          </div>
+
+          <!-- Dim 2 -->
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+            <label for="dim-2" class="font-title text-title-md text-on-surface">2. 生产执行与排程管理（MES / APS）（权重 25%）</label>
+            <select id="dim-2" class="dim-select w-full rounded-sm border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="45" selected>L1 规划级：依赖 Excel 与纸质工单派工，进度反馈滞后</option>
+              <option value="70">L2 规范级：已部署基础报工系统，可按日统计产量与良率</option>
+              <option value="88">L3 集成级：MES 与 ERP 打通，实现工序级全流程条码追溯</option>
+              <option value="96">L4 优化级：AI 驱动动态高级排程，异常工单自动重排</option>
+            </select>
+          </div>
+
+          <!-- Dim 3 -->
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+            <label for="dim-3" class="font-title text-title-md text-on-surface">3. 质量追溯与在线检测能力（权重 20%）</label>
+            <select id="dim-3" class="dim-select w-full rounded-sm border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="40">L1 规划级：成品抽检为主，质量问题无法追溯到原料批次</option>
+              <option value="68" selected>L2 规范级：关键工序留存检验记录，支持按批号人工排查</option>
+              <option value="86">L3 集成级：部署机器视觉/在线传感器，SPC 质量预警闭环</option>
+              <option value="95">L4 优化级：全生命周期质量数字孪生与自动根因分析</option>
+            </select>
+          </div>
+
+          <!-- Dim 4 -->
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+            <label for="dim-4" class="font-title text-title-md text-on-surface">4. 仓储物流与供应链协同（WMS）（权重 15%）</label>
+            <select id="dim-4" class="dim-select w-full rounded-sm border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="45">L1 规划级：人工台账记账，盘点周期长、呆滞料较多</option>
+              <option value="72" selected>L2 规范级：使用条码/PDA 出入库，库存账实基本相符</option>
+              <option value="88">L3 集成级：WMS 与采购/生产联动，安全库存自动补货</option>
+              <option value="95">L4 优化级：AGV 智能配送与上下游供应商实时协同</option>
+            </select>
+          </div>
+
+          <!-- Dim 5 -->
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+            <label for="dim-5" class="font-title text-title-md text-on-surface">5. 能源双碳监测与安全环保（权重 15%）</label>
+            <select id="dim-5" class="dim-select w-full rounded-sm border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="50" selected>L1 规划级：按月抄表统计水电煤气，缺乏分项能耗分析</option>
+              <option value="72">L2 规范级：重点高耗能工段安装智能电表，具备超限报警</option>
+              <option value="88">L3 集成级：建立车间级能碳管理系统，单位产值能耗实时看板</option>
+              <option value="96">L4 优化级：AI 峰谷电价调度与绿色低碳工厂全自动管控</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <span class="font-body text-body-md text-on-surface-variant">提交后同步至企业画像库，并可申请最高 <strong class="text-secondary">30 万元</strong> 智改数转奖补</span>
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:opacity-90 inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+              <span>生成诊断报告并保存</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Live Assessment Report & Action Links -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <!-- Score Summary Card -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">实时评估诊断结论</h2>
+            <span id="maturity-level-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">L2 规范级</span>
+          </div>
+
+          <div class="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">综合成熟度得分</span>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span id="total-score" class="font-display text-display-lg text-primary tabular-nums">61</span>
+                <span class="font-label text-label-sm text-on-surface-variant">/ 100 分</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end text-right">
+              <span class="font-label text-label-sm text-on-surface-variant">全市同行业均值</span>
+              <span class="font-mono text-title-md text-on-surface tabular-nums">58.4 分</span>
+              <span class="font-label text-label-sm text-tertiary">处于中上游水平</span>
+            </div>
+          </div>
+
+          <!-- 5 Dimension Bars -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1"><span>设备联网与数采</span><span id="bar-val-1" class="font-mono tabular-nums">65</span></div>
+              <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div id="bar-1" class="h-full bg-primary" style="width:65%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1"><span>生产执行 (MES)</span><span id="bar-val-2" class="font-mono tabular-nums text-secondary">45 (短板)</span></div>
+              <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div id="bar-2" class="h-full bg-secondary" style="width:45%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1"><span>质量在线检测</span><span id="bar-val-3" class="font-mono tabular-nums">68</span></div>
+              <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div id="bar-3" class="h-full bg-primary" style="width:68%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1"><span>仓储物流协同</span><span id="bar-val-4" class="font-mono tabular-nums">72</span></div>
+              <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div id="bar-4" class="h-full bg-tertiary" style="width:72%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1"><span>能源双碳管控</span><span id="bar-val-5" class="font-mono tabular-nums text-secondary">50 (短板)</span></div>
+              <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div id="bar-5" class="h-full bg-secondary" style="width:50%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prescription & Next Step Flow Links -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">AI 转型处方与下一步落地</h2>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="p-gutter-sm rounded bg-secondary-container/40 border border-secondary/30 flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">priority_high</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">优先补齐：轻量化 MES 工单与工序报工</span>
+                <span class="font-body text-body-md text-on-surface-variant">建议选用市级入库“小快轻准”SaaS 方案，预计 4 周上线，可申领市级数字化改造券。</span>
+              </div>
+            </li>
+            <li class="p-gutter-sm rounded bg-primary-container/40 border border-primary/20 flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">bolt</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">同步改造：重点工段分项能耗在线监测</span>
+                <span class="font-body text-body-md text-on-surface-variant">满足自治区绿色工厂申报前置条件，降低单位产值电耗约 6%–9%。</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <a href="../gov-portal-expert/ExpertBooking.html" class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg text-center hover:opacity-90 inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+              <span>预约专家入企诊断</span>
+            </a>
+            <a href="../gov-portal-supply/SupplyDemandHall.html" class="px-gutter-md py-gutter-sm rounded-sm border border-primary text-primary font-label text-label-lg text-center hover:bg-primary-container inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+              <span>对接“小快轻准”服务商</span>
+            </a>
+          </div>
+          <a href="../gov-portal-policy/PolicyMatchDetail.html" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm text-center hover:border-primary">
+            查看匹配政策：《石嘴山市制造业智改数转专项奖补办法》 →
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Government Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant mt-section">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-title text-title-md text-on-surface">石嘴山市工业和信息化局 · 智慧服务门户与惠企信息智能推送平台</span>
+        <span class="font-body text-body-md text-on-surface-variant">主办单位：石嘴山市工业和信息化局 | 咨询服务热线：0952-2218600 | 宁ICP备2026000812号</span>
+      </div>
+      <a href="../mobile-wechat-push/WeChatPolicyPush.html" class="flex items-center gap-gutter-md bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm hover:border-primary">
+        <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">qr_code_2</span>
+        <span class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface">石嘴山惠企通</span>
+          <span class="font-label text-label-sm text-on-surface-variant">微信扫一扫 · 政策实时推送</span>
+        </span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed bottom-5 right-5 z-50 px-gutter-md py-gutter-sm rounded-sm bg-on-surface text-surface-container-lowest font-label text-label-lg shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-success-container" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">诊断报告已生成并同步至企业工作台</span>
+  </div>
+
+  <script>
+    (function () {
+      var weights = [0.25, 0.25, 0.20, 0.15, 0.15];
+      function recalc() {
+        var total = 0;
+        for (var i = 1; i <= 5; i++) {
+          var val = parseInt(document.getElementById('dim-' + i).value, 10);
+          total += val * weights[i - 1];
+          var bar = document.getElementById('bar-' + i);
+          var txt = document.getElementById('bar-val-' + i);
+          bar.style.width = val + '%';
+          if (val < 60) {
+            bar.className = 'h-full bg-secondary';
+            txt.className = 'font-mono tabular-nums text-secondary';
+            txt.textContent = val + ' (短板)';
+          } else if (val >= 80) {
+            bar.className = 'h-full bg-tertiary';
+            txt.className = 'font-mono tabular-nums text-tertiary';
+            txt.textContent = val;
+          } else {
+            bar.className = 'h-full bg-primary';
+            txt.className = 'font-mono tabular-nums';
+            txt.textContent = val;
+          }
+        }
+        var score = Math.round(total);
+        document.getElementById('total-score').textContent = score;
+        var badge = document.getElementById('maturity-level-badge');
+        if (score >= 85) {
+          badge.textContent = 'L4 优化级';
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm';
+        } else if (score >= 70) {
+          badge.textContent = 'L3 集成级';
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm';
+        } else if (score >= 55) {
+          badge.textContent = 'L2 规范级';
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm';
+        } else {
+          badge.textContent = 'L1 规划级';
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm';
+        }
+      }
+
+      document.querySelectorAll('.dim-select').forEach(function (sel) {
+        sel.addEventListener('change', recalc);
+      });
+
+      document.getElementById('diagnosis-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        recalc();
+        var toast = document.getElementById('toast');
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 3200);
+      });
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

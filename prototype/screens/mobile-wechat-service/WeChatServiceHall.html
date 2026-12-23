@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>石嘴山惠企通 · 服务大厅</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- WeChat Mini-Program Top Header -->
+  <header class="sticky top-0 z-30 bg-primary text-on-primary px-gutter-md py-gutter-sm shadow-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full bg-on-primary/15 inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+        </span>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-md text-on-primary">服务大厅</h1>
+          <span class="font-label text-label-sm text-primary-container">石嘴山惠企通 · 一站式掌上办</span>
+        </div>
+      </div>
+
+      <!-- WeChat Capsule Control -->
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-on-primary/15 border border-on-primary/25">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+        <span class="text-on-primary/40" aria-hidden="true">|</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">radio_button_checked</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-md pb-24 flex flex-col gap-gutter-md">
+    <!-- Mobile Search Bar -->
+    <form id="mobile-search-form" class="flex items-center gap-gutter-xs bg-surface-container-lowest border border-outline-variant rounded-full px-gutter-md py-gutter-xs shadow-sm">
+      <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">search</span>
+      <label for="mobile-search-input" class="sr-only">搜索政策、供需、产品或专家</label>
+      <input id="mobile-search-input" type="text" placeholder="搜索政策、供需、小快轻准产品或专家..." class="flex-1 border-0 bg-transparent p-gutter-xs font-body text-body-md text-on-surface focus:ring-0">
+      <button type="submit" class="px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">搜索</button>
+    </form>
+
+    <!-- 8-Channel Service Grid -->
+    <section aria-label="全部服务专区" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm grid grid-cols-4 gap-y-gutter-md gap-x-gutter-sm">
+      <a href="../gov-portal-policy/PolicyMatchDetail.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">policy</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">政策匹配</span>
+      </a>
+      <a href="../gov-portal-notice/PublicNotices.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">免申即享</span>
+      </a>
+      <a href="../gov-portal-supply/SupplyDemandHall.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-tertiary-container text-tertiary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">供需撮合</span>
+      </a>
+      <a href="../gov-portal-digital/DigitalTransformation.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">precision_manufacturing</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">智改数转</span>
+      </a>
+      <a href="../gov-portal-digital/DigitalTransformation.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-tertiary-container text-tertiary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apps</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">小快轻准</span>
+      </a>
+      <a href="../gov-portal-expert/ExpertBooking.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">专家预约</span>
+      </a>
+      <a href="../gov-portal-notice/PublicNotices.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">公示公告</span>
+      </a>
+      <a href="../gov-portal-activity/ActivityCenter.html" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+        </span>
+        <span class="font-label text-label-sm text-on-surface">惠企活动</span>
+      </a>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="grid grid-cols-3 bg-surface-container rounded p-gutter-xs" role="tablist" aria-label="掌上服务分类">
+      <button type="button" role="tab" aria-selected="true" data-srv-tab="policy" class="srv-tab py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-lg shadow-sm">精选政策</button>
+      <button type="button" role="tab" aria-selected="false" data-srv-tab="supply" class="srv-tab py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-lg">供需撮合</button>
+      <button type="button" role="tab" aria-selected="false" data-srv-tab="expert" class="srv-tab py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-lg">专家智库</button>
+    </div>
+
+    <!-- Tab 1: 精选政策 -->
+    <section id="srv-panel-policy" class="srv-panel flex flex-col gap-gutter-sm">
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm whitespace-nowrap">94% 匹配度</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">截止 2026-12-31</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-surface">自治区专精特新中小企业认定与奖补</h2>
+        <p class="font-body text-body-md text-on-surface-variant">预计可享一次性奖补 30–80 万元，支持手机端核验画像一键申报。</p>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+          <span class="font-label text-label-sm text-primary">石嘴山市工信局</span>
+          <a href="../gov-portal-policy/PolicyMatchDetail.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">立即申报</a>
+        </div>
+      </article>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">免申即享</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">常态化兑现</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-surface">制造业“小快轻准”数字化改造券</h2>
+        <p class="font-body text-body-md text-on-surface-variant">单家企业最高可领 10 万元上云用数服务券，直接抵扣合同款。</p>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+          <span class="font-label text-label-sm text-tertiary">石嘴山市工信局</span>
+          <a href="../gov-portal-digital/DigitalTransformation.html" class="px-gutter-md py-gutter-xs rounded border border-primary text-primary font-label text-label-sm">查看详情</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab 2: 供需撮合 -->
+    <section id="srv-panel-supply" hidden class="srv-panel flex flex-col gap-gutter-sm">
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">采购需求</span>
+          <span class="font-label text-label-sm text-on-surface-variant">石嘴山经开区</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-surface">碳化硅车间 MES 生产追溯系统改造</h2>
+        <p class="font-body text-body-md text-on-surface-variant">预算 45–60 万元，已有 3 家本地入库服务商响应报价。</p>
+        <div class="flex justify-end pt-gutter-xs border-t border-outline-variant">
+          <a href="../gov-portal-supply/SupplyDemandHall.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">进入大厅对接</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab 3: 专家智库 -->
+    <section id="srv-panel-expert" hidden class="srv-panel flex flex-col gap-gutter-sm">
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex items-center gap-gutter-md">
+        <img src="../../images/expert_wang.jpg" alt="王建国专家头像" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface">王建国 · 教授级高工</span>
+            <span class="px-gutter-xs py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">本周可约</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-variant">智能制造规划 / 工业互联网架构</span>
+          <div class="flex justify-end">
+            <a href="../gov-portal-expert/ExpertBooking.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">预约诊断</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom WeChat Mini-Program Tab Bar -->
+  <nav aria-label="小程序底部导航" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+    <a href="../mobile-wechat-push/WeChatPolicyPush.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+      <span class="font-label text-label-sm">推送消息</span>
+    </a>
+    <a href="../mobile-wechat-service/WeChatServiceHall.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+      <span class="font-label text-label-sm">服务大厅</span>
+    </a>
+    <a href="../mobile-wechat-ai/WeChatSmartService.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span class="font-label text-label-sm">智能客服</span>
+    </a>
+    <a href="../mobile-wechat-enterprise/WeChatMyEnterprise.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">business</span>
+      <span class="font-label text-label-sm">我的企业</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.srv-tab');
+      var panels = document.querySelectorAll('.srv-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-srv-tab');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'srv-tab py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-lg';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'srv-tab py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-lg shadow-sm';
+          panels.forEach(function (p) { p.hidden = p.id !== 'srv-panel-' + key; });
+        });
+      });
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

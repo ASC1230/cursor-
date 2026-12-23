@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>石嘴山惠企通 — 微信公众号/小程序</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- WeChat Mini-Program Top Header -->
+  <header class="sticky top-0 z-30 bg-primary text-on-primary px-gutter-md py-gutter-sm shadow-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full bg-on-primary/15 inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+        </span>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">石嘴山惠企通</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">石嘴山市工信局官方服务号</span>
+        </div>
+      </div>
+
+      <!-- WeChat Capsule Control -->
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-on-primary/15 border border-on-primary/25">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+        <span class="text-on-primary/40" aria-hidden="true">|</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">radio_button_checked</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-md pb-24 flex flex-col gap-gutter-md">
+    <!-- Bound Enterprise Identity Card -->
+    <section aria-label="绑定企业状态" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">宁夏恒力新材料科技</span>
+          <span data-design-text-token="label-sm" class="px-gutter-xs py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">已绑定推送</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">石嘴山高新区 · 专精特新培育企业</span>
+      </div>
+      <span class="w-10 h-10 rounded-full bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+      </span>
+    </section>
+
+    <!-- 4 Quick Service Channels (matching 4 Business Pillars) -->
+    <section aria-label="核心服务入口" class="grid grid-cols-4 gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm">
+      <a href="#push-feed" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">policy</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">政策匹配</span>
+      </a>
+      <a href="#push-feed" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-tertiary-container text-tertiary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">供需撮合</span>
+      </a>
+      <a href="#push-feed" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">precision_manufacturing</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">智改数转</span>
+      </a>
+      <button type="button" id="open-mobile-ai" class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="w-10 h-10 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">智能客服</span>
+      </button>
+    </section>
+
+    <!-- Channel Tabs: 智能推送 / 模板消息 / 订阅偏好 -->
+    <div class="grid grid-cols-3 bg-surface-container rounded p-gutter-xs" role="tablist" aria-label="微信消息频道">
+      <button type="button" role="tab" aria-selected="true" data-wx-tab="feed" class="wx-tab py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-lg shadow-sm">
+        <span data-design-text-token="label-lg">智能推送</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-wx-tab="history" class="wx-tab py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-lg">
+        <span data-design-text-token="label-lg">消息回执</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-wx-tab="prefs" class="wx-tab py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-lg">
+        <span data-design-text-token="label-lg">订阅偏好</span>
+      </button>
+    </div>
+
+    <!-- Tab Panel 1: 智能推送 (WeChat Template Message Cards) -->
+    <section id="wx-panel-feed" class="wx-panel flex flex-col gap-gutter-md">
+      <!-- Template Card 1: Policy Match Push -->
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">惠企政策精准推送 · 今天 08:30</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">94% 匹配</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">自治区专精特新中小企业认定与奖补（2026年第四批）</h2>
+        <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">发文单位</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">石嘴山市工信局</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">预计可享奖补</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">30–80 万元</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">申报截止</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-31</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+          <button type="button" data-read-ack class="inline-flex items-center gap-gutter-xs text-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">done_all</span>
+            <span data-design-text-token="label-sm">标记已读回执</span>
+          </button>
+          <a href="../gov-portal-policy/PolicyMatchDetail.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">
+            <span data-design-text-token="label-sm">查看报告并申报</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Template Card 2: Supply-Demand Push -->
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary">产业供需撮合通知 · 昨天 16:40</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">新响应</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">高纯度碳化硅微粉采购需求已有 3 家本地供应商揭榜</h2>
+        <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">最新响应企业</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">石嘴山宏盛新材</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">报价状态</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">已提交样品检测报告</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">阅读反馈：已送达</span>
+          <a href="../gov-portal-supply/SupplyDemandHall.html" class="px-gutter-md py-gutter-xs rounded border border-primary text-primary font-label text-label-sm hover:bg-primary-container">
+            <span data-design-text-token="label-sm">进入撮合大厅</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Template Card 3: Expert Booking Push -->
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">专家预约日程提醒 · 12-20</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">已确认</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">王建华教授已确认您的线上视频技改问诊预约</h2>
+        <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">预约时间</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">12-23 周三 09:30</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab Panel 2: 消息回执 -->
+    <section id="wx-panel-history" hidden class="wx-panel bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">模板推送与阅读反馈记录</h2>
+      <div class="flex items-center justify-between py-gutter-sm border-b border-outline-variant">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">本月累计接收精准推送</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">14 条</span>
+      </div>
+      <div class="flex items-center justify-between py-gutter-sm border-b border-outline-variant">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">企业已读回执率</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums">100%</span>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">所有模板消息均通过政务云 RabbitMQ 异步队列实时下发，确保政策直达不遗漏。</p>
+    </section>
+
+    <!-- Tab Panel 3: 订阅偏好 -->
+    <section id="wx-panel-prefs" hidden class="wx-panel bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">微信公众号模板消息订阅</h2>
+      <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant cursor-pointer">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">惠企政策智能匹配推送</span>
+        <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+      </label>
+      <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant cursor-pointer">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">产业供需撮合与服务响应</span>
+        <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+      </label>
+      <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant cursor-pointer">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">智改数转测评与活动通知</span>
+        <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+      </label>
+      <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs cursor-pointer">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">项目审批与资金拨付进度</span>
+        <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+      </label>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom WeChat Mini-Program Tab Bar -->
+  <nav aria-label="小程序底部导航" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+    <a href="#push-feed" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">推送消息</span>
+    </a>
+    <a href="../mobile-wechat-service/WeChatServiceHall.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">服务大厅</span>
+    </a>
+    <a href="../mobile-wechat-ai/WeChatSmartService.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">智能客服</span>
+    </a>
+    <a href="../mobile-wechat-enterprise/WeChatMyEnterprise.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">business</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">我的企业</span>
+    </a>
+  </nav>
+
+  <!-- Mobile MaxKB AI Sheet -->
+  <div id="mobile-ai-sheet" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-end">
+    <div class="w-full bg-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md shadow-xl max-h-[80vh]">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">石智办 · MaxKB 智能客服</span>
+        </div>
+        <button type="button" id="close-mobile-ai" aria-label="关闭智能客服" class="w-8 h-8 rounded-full hover:bg-surface-container-low inline-flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="bg-surface-container-low rounded p-gutter-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">您好！已为您接入政务云私有化部署的 MaxKB 知识库。您可以询问政策申报条件或直接转接人工客服。</p>
+      </div>
+      <form id="mobile-ai-form" class="flex items-center gap-gutter-sm">
+        <label for="mobile-ai-input" class="sr-only">输入问题</label>
+        <input id="mobile-ai-input" type="text" placeholder="请输入政策或办事问题..." class="flex-1 border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">发送</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.wx-tab');
+      var panels = document.querySelectorAll('.wx-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-wx-tab');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          tab.classList.remove('text-on-surface-variant');
+
+          panels.forEach(function (p) {
+            p.hidden = p.id !== 'wx-panel-' + key;
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-read-ack]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.remove('text-primary');
+          btn.classList.add('text-success');
+          btn.querySelector('span[data-design-text-token="label-sm"]').textContent = '已发送已读回执';
+        });
+      });
+
+      var aiSheet = document.getElementById('mobile-ai-sheet');
+      var openMobileAi = document.getElementById('open-mobile-ai');
+      if (openMobileAi) openMobileAi.addEventListener('click', function () { aiSheet.hidden = false; });
+      document.getElementById('close-mobile-ai').addEventListener('click', function () { aiSheet.hidden = true; });
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

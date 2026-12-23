@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四类角色从登录到业务落地全流程导图</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased p-6">
+  <div class="w-[1232px] mx-auto bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-outline-variant pb-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">全角色业务闭环</span>
+          <span class="font-label text-label-sm text-on-surface-variant">点击任意节点可直接跳转对应原型页 · 体验角色自动分流</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-on-surface">石嘴山智慧服务门户 · 四类角色登录自动分流与业务落地全流程图</h1>
+      </div>
+      <div class="flex items-center gap-4 text-label-sm font-label">
+        <span class="inline-flex items-center gap-1.5 text-primary"><span class="w-3 h-0.5 bg-primary inline-block"></span>企业服务线</span>
+        <span class="inline-flex items-center gap-1.5 text-tertiary"><span class="w-3 h-0.5 bg-tertiary inline-block"></span>服务机构线</span>
+        <span class="inline-flex items-center gap-1.5 text-secondary"><span class="w-3 h-0.5 bg-secondary inline-block"></span>专家智库线</span>
+        <span class="inline-flex items-center gap-1.5 text-on-primary-container"><span class="w-3 h-0.5 bg-on-primary-container inline-block"></span>政务管理线</span>
+      </div>
+    </div>
+
+    <!-- Column Headers -->
+    <div class="grid grid-cols-[190px_48px_190px_48px_220px_48px_220px_48px_220px] items-center mb-3 text-center">
+      <div class="font-label text-label-sm text-on-surface-variant bg-surface-container-low py-1.5 rounded">1. 统一认证入口 (R01)</div>
+      <div></div>
+      <div class="font-label text-label-sm text-on-surface-variant bg-surface-container-low py-1.5 rounded">2. 角色识别自动分流</div>
+      <div></div>
+      <div class="font-label text-label-sm text-on-surface-variant bg-surface-container-low py-1.5 rounded">3. 专属工作台直达</div>
+      <div></div>
+      <div class="font-label text-label-sm text-on-surface-variant bg-surface-container-low py-1.5 rounded">4. 核心业务办理</div>
+      <div></div>
+      <div class="font-label text-label-sm text-on-surface-variant bg-surface-container-low py-1.5 rounded">5. 最终业务落地</div>
+    </div>
+
+    <!-- Connected Diagram Canvas -->
+    <div class="relative grid grid-cols-[190px_48px_190px_48px_220px_48px_220px_48px_220px] gap-y-4 items-center">
+      <!-- Column 1: Shared Unified Auth Hub spanning all 4 rows -->
+      <div class="row-span-4 h-full flex items-center">
+        <a href="../screens/gov-portal-auth/UnifiedAuth.html" class="w-full h-full min-h-[380px] rounded-lg bg-primary text-on-primary p-4 flex flex-col items-center justify-center text-center gap-3 shadow-sm hover:opacity-95 transition-opacity">
+          <span class="w-12 h-12 rounded-full bg-on-primary/15 inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified_user</span>
+          </span>
+          <span class="font-title text-title-md">统一身份认证中心</span>
+          <span class="font-label text-label-sm text-primary-container">“我的宁夏”扫码<br>信用代码 / CA 证书<br>政务微信单点登录</span>
+          <span class="mt-2 px-2.5 py-1 rounded bg-surface-container-lowest text-primary font-label text-label-sm">点击进入登录页 →</span>
+        </a>
+      </div>
+
+      <!-- ROW 1: 企业用户 (R02) -->
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24" class="overflow-visible"><path d="M0 12 L40 12" stroke="#134E8E" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#134E8E"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-auth/UnifiedAuth.html?role=enterprise" class="p-3 rounded-md border-2 border-primary bg-primary-container/40 hover:bg-primary-container transition-colors flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-primary">企业用户 (R02)</span>
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">domain</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant">信用代码鉴权 · 1.2s 自动跳转</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#134E8E" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#134E8E"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-enterprise/EnterpriseWorkbench.html" class="p-3 rounded-md border border-outline-variant bg-surface-container-low hover:border-primary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-on-surface">企业工作台</span>
+        <span class="font-label text-label-sm text-on-surface-variant">企业精准画像 · 申报进度总览</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#134E8E" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#134E8E"></polygon></svg>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="../screens/gov-portal-policy/PolicyMatchDetail.html" class="p-2 rounded-sm border border-outline-variant bg-surface-container-low hover:border-primary transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-on-surface">政策匹配申报</span>
+          <span class="font-label text-label-sm text-on-surface-variant truncate">AI 匹配 · 免申即享</span>
+        </a>
+        <a href="../screens/gov-portal-activity/ActivityCenter.html" class="p-2 rounded-sm border border-primary/40 bg-primary-container/30 hover:border-primary transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-primary">惠企活动签到</span>
+          <span class="font-label text-label-sm text-on-surface-variant truncate">在线报名 · 扫码核销</span>
+        </a>
+        <a href="../screens/gov-portal-cultivation/CultivationProfile.html" class="p-2 rounded-sm border border-primary/40 bg-primary-container/30 hover:border-primary transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-primary">梯度培育自测</span>
+          <span class="font-label text-label-sm text-on-surface-variant truncate">小巨人指标评估</span>
+        </a>
+        <a href="../screens/gov-portal-project/ProjectReporting.html" class="p-2 rounded-sm border border-primary/40 bg-primary-container/30 hover:border-primary transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-primary">项目月度报送</span>
+          <span class="font-label text-label-sm text-on-surface-variant truncate">投资进度台账填报</span>
+        </a>
+        <a href="../screens/gov-portal-order/ServiceOrderCenter.html" class="col-span-2 p-2 rounded-sm border border-primary/40 bg-primary-container/30 hover:border-primary transition-colors flex items-center justify-between gap-2">
+          <span class="font-title text-label-lg text-primary">需求与订单验收评价</span>
+          <span class="font-label text-label-sm text-on-surface-variant truncate">发布需求 · 交付核验 · 星级评价</span>
+        </a>
+      </div>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#134E8E" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#134E8E"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-notice/PublicNotices.html" class="p-3 rounded-md border border-primary/40 bg-primary-container/25 hover:border-primary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-primary">资金兑现 · 供需成交</span>
+        <span class="font-label text-label-sm text-on-surface-variant">公示兑付到账 / 智改数转落地</span>
+      </a>
+
+      <!-- ROW 2: 服务机构 (R03) -->
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#0F6E5D" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#0F6E5D"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-auth/UnifiedAuth.html?role=provider" class="p-3 rounded-md border-2 border-tertiary bg-tertiary-container/50 hover:bg-tertiary-container transition-colors flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-tertiary">服务机构 (R03)</span>
+          <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">hub</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant">机构资质核验 · 1.2s 自动跳转</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#0F6E5D" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#0F6E5D"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-provider/ProviderWorkbench.html" class="p-3 rounded-md border border-outline-variant bg-surface-container-low hover:border-tertiary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-on-surface">服务机构工作台</span>
+        <span class="font-label text-label-sm text-on-surface-variant">服务产品管理 · 需求抢单看板</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#0F6E5D" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#0F6E5D"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-supply/SupplyDemandHall.html" class="p-3 rounded-md border border-outline-variant bg-surface-container-low hover:border-tertiary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-on-surface">供需大厅揭榜接单</span>
+        <span class="font-label text-label-sm text-on-surface-variant">上架“小快轻准”方案 · 响应需求</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#0F6E5D" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#0F6E5D"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-digital/DigitalTransformation.html" class="p-3 rounded-md border border-tertiary/40 bg-tertiary-container/30 hover:border-tertiary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-tertiary">项目交付 · 评价结算</span>
+        <span class="font-label text-label-sm text-on-surface-variant">智改数转实施验收与服务星级沉淀</span>
+      </a>
+
+      <!-- ROW 3: 行业专家 (R04) -->
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#B56100" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#B56100"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-auth/UnifiedAuth.html?role=expert" class="p-3 rounded-md border-2 border-secondary bg-secondary-container/50 hover:bg-secondary-container transition-colors flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-on-secondary-container">行业专家 (R04)</span>
+          <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">psychology</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant">专家编号鉴权 · 1.2s 自动跳转</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#B56100" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#B56100"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-expert-workbench/ExpertWorkbench.html" class="p-3 rounded-md border border-outline-variant bg-surface-container-low hover:border-secondary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-on-surface">专家工作台</span>
+        <span class="font-label text-label-sm text-on-surface-variant">预约排班管理 · 企业诊断工单</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#B56100" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#B56100"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-expert/ExpertBooking.html" class="p-3 rounded-md border border-outline-variant bg-surface-container-low hover:border-secondary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-on-surface">专家智库接诊诊断</span>
+        <span class="font-label text-label-sm text-on-surface-variant">线上视频会诊 · 入企实地评估</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#B56100" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#B56100"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-interact/GovInteractCenter.html" class="p-3 rounded-md border border-secondary/40 bg-secondary-container/30 hover:border-secondary transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-on-secondary-container">诊断报告 · 答疑归档</span>
+        <span class="font-label text-label-sm text-on-surface-variant">输出转型处方与知识库沉淀</span>
+      </a>
+
+      <!-- ROW 4: 政府管理部门 (R05-R08) -->
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#003060" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#003060"></polygon></svg>
+      </div>
+      <a href="../screens/gov-portal-auth/UnifiedAuth.html?role=gov" class="p-3 rounded-md border-2 border-on-primary-container bg-surface-container hover:bg-primary-container/50 transition-colors flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-on-primary-container">政府管理 (R05-R08)</span>
+          <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant">政务CA/工号 · 1.2s 自动跳转</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#003060" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#003060"></polygon></svg>
+      </div>
+      <a href="../screens/admin-workbench/AdminWorkbench.html" class="p-3 rounded-md border border-outline-variant bg-surface-container-low hover:border-on-primary-container transition-colors flex flex-col gap-1">
+        <span class="font-title text-title-md text-on-surface">运营管理后台工作台</span>
+        <span class="font-label text-label-sm text-on-surface-variant">多部门协同 · 运营与合规总览</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#003060" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#003060"></polygon></svg>
+      </div>
+      <div class="grid grid-cols-1 gap-1.5">
+        <a href="../screens/admin-workbench/AuditPushCenter.html" class="p-2 rounded-sm border border-outline-variant bg-surface-container-low hover:border-on-primary-container transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-on-surface">政务审核与精准推送 (R05/R06)</span>
+          <span class="font-label text-label-sm text-on-surface-variant">审批流 · 微信惠企通直推</span>
+        </a>
+        <a href="../screens/admin-workbench/CustomerServiceDesk.html" class="p-2 rounded-sm border border-outline-variant bg-surface-container-low hover:border-on-primary-container transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-on-surface">人工客服与知识库 (R07)</span>
+          <span class="font-label text-label-sm text-on-surface-variant">转人工接单 · 未命中回流</span>
+        </a>
+      </div>
+      <div class="flex items-center justify-center">
+        <svg width="48" height="24" viewBox="0 0 48 24"><path d="M0 12 L40 12" stroke="#003060" stroke-width="2" fill="none"></path><polygon points="40,7 48,12 40,17" fill="#003060"></polygon></svg>
+      </div>
+      <div class="grid grid-cols-1 gap-1.5">
+        <a href="../screens/admin-workbench/DataCockpit.html" class="p-2 rounded-sm border border-on-primary-container/40 bg-surface-container hover:border-on-primary-container transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-on-primary-container">成效驾驶舱 · 决策闭环</span>
+          <span class="font-label text-label-sm text-on-surface-variant">资金兑付 · 产业热力分析</span>
+        </a>
+        <a href="../screens/admin-workbench/SystemSecurityAudit.html" class="p-2 rounded-sm border border-on-primary-container/40 bg-surface-container hover:border-on-primary-container transition-colors flex flex-col gap-0.5">
+          <span class="font-title text-label-lg text-on-primary-container">权限与安全审计 (R08)</span>
+          <span class="font-label text-label-sm text-on-surface-variant">RBAC 矩阵 · 等保三级日志</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+
+<script src="../demo-shell.js" defer></script>
+</body></html>

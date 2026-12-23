@@ -1,0 +1,820 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运营管理后台工作台 (Platform B) - 石嘴山智慧服务门户</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Instrument Sans', 'Noto Sans SC', sans-serif;
+    }
+    .font-display, .font-headline {
+      font-family: 'Mulish', 'Noto Sans SC', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+  <div class="min-h-screen flex">
+    <!-- Left Sticky Sidebar (240px) -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between sticky top-0 h-screen overflow-y-auto">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-4 py-4 border-b border-outline-variant">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fill-icon">admin_panel_settings</span>
+            </div>
+            <div class="min-w-0">
+              <div class="font-headline text-title-md text-on-surface truncate">石嘴山惠企通</div>
+              <div class="text-label-sm text-on-surface-variant truncate">Platform B · 运营工作台</div>
+            </div>
+          </div>
+          <!-- RBAC Role Switcher -->
+          <div class="mt-3">
+            <label for="role-switcher" class="block text-label-sm text-on-surface-variant mb-1">当前 RBAC 角色视角</label>
+            <select id="role-switcher" class="w-full rounded border-outline-variant bg-surface-container-low text-label-sm text-on-surface py-1.5 px-2.5 focus:border-primary focus:ring-primary">
+              <option value="auditor">政府审核员（市工信局）</option>
+              <option value="editor">内容与政策管理员</option>
+              <option value="support">智能客服与坐席人员</option>
+              <option value="sysadmin">系统与安全合规管理员</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="p-3 space-y-5" aria-label="后台导航">
+          <div>
+            <div class="px-2.5 mb-1.5 text-label-sm text-on-surface-variant">核心工作区</div>
+            <ul class="space-y-1">
+              <li>
+                <a href="#overview" class="flex items-center justify-between px-2.5 py-2 rounded bg-primary-container text-on-primary-container text-label-lg">
+                  <span class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined fill-icon">dashboard</span>
+                    <span>工作台概览</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../admin-workbench/AuditPushCenter.html" class="flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface text-label-lg transition-colors duration-state-change">
+                  <span class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined">fact_check</span>
+                    <span>审核与精准推送</span>
+                  </span>
+                  <span id="sidebar-pending-badge" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm tabular-nums">18</span>
+                </a>
+              </li>
+              <li>
+                <a href="../admin-workbench/DataCockpit.html" class="flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface text-label-lg transition-colors duration-state-change">
+                  <span class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span>惠企成效驾驶舱</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="px-2.5 mb-1.5 text-label-sm text-on-surface-variant">政策与智能推送</div>
+            <ul class="space-y-1">
+              <li>
+                <a href="../admin-workbench/AuditPushCenter.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined">campaign</span>
+                  <span>跨部门政策发布</span>
+                </a>
+              </li>
+              <li>
+                <a href="../admin-workbench/AuditPushCenter.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined">mark_chat_read</span>
+                  <span>微信智能推送监控</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="px-2.5 mb-1.5 text-label-sm text-on-surface-variant">AI 与安全合规</div>
+            <ul class="space-y-1">
+              <li>
+                <a href="../admin-workbench/CustomerServiceDesk.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined">smart_toy</span>
+                  <span>人工客服与知识库 (R07)</span>
+                </a>
+              </li>
+              <li>
+                <a href="../admin-workbench/SystemSecurityAudit.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined">verified_user</span>
+                  <span>权限与安全审计 (R08)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Status & Portal Link -->
+      <div class="p-3 border-t border-outline-variant space-y-2.5">
+        <div class="p-2.5 rounded bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center justify-between text-label-sm text-on-surface">
+            <span class="font-medium">KingbaseES V9</span>
+            <span class="inline-flex items-center gap-1 text-on-success-container bg-success-container px-1.5 py-0.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+              <span>正常</span>
+            </span>
+          </div>
+          <div class="mt-1 text-label-sm text-on-surface-variant">政务云私有化 · RuoYi Vue3</div>
+        </div>
+        <a href="../gov-portal-home/ShizuishanPortalHome.html" class="flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-label-sm text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+          <span>返回石嘴山政务门户首页</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="text-label-sm text-on-surface-variant flex items-center gap-1.5 shrink-0">
+            <span>运营管理后台</span>
+            <span>/</span>
+            <span class="text-on-surface font-medium">运营总览与审批工作台</span>
+          </div>
+          <span id="role-banner-pill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm">
+            <span class="material-symbols-outlined" style="font-size: 14px;">badge</span>
+            <span id="role-banner-text">当前身份：政府审核员（市工信局）</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="relative hidden md:block w-64">
+            <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline" style="font-size: 18px;">search</span>
+            <input id="global-search" type="text" placeholder="搜索企业名称、信用代码或单号..." class="w-full pl-9 pr-3 py-1.5 rounded border-outline-variant bg-surface-container-low text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary">
+          </div>
+          <button id="open-publish-modal" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-primary hover:bg-on-primary-container text-on-primary text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;">add_circle</span>
+            <span>发布政策并触发推送</span>
+          </button>
+          <div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-label-sm font-semibold">张</div>
+            <div class="hidden lg:block leading-tight">
+              <div class="text-label-sm text-on-surface font-medium">张建国</div>
+              <div class="text-label-sm text-on-surface-variant">工号 SZS-018</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <main id="overview" class="p-page-margin space-y-6 max-w-full">
+        <!-- KPI Strip (4 Cards) -->
+        <section aria-label="核心运行指标" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm text-on-surface-variant">待办 Flowable 审批</span>
+              <span class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 18px;">pending_actions</span>
+              </span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="kpi-pending-count" class="font-display text-headline-lg text-on-surface tabular-nums">18</span>
+              <span class="text-label-sm text-on-surface-variant">件</span>
+            </div>
+            <div class="mt-1.5 text-label-sm text-on-secondary-container">今日新增 5 件 · 平均审批时效 1.8h</div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm text-on-surface-variant">政策精准推送送达率</span>
+              <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 18px;">send</span>
+              </span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="font-display text-headline-lg text-on-surface tabular-nums">99.4%</span>
+              <span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container text-label-sm">RabbitMQ 正常</span>
+            </div>
+            <div class="mt-1.5 text-label-sm text-on-surface-variant">ES 8.x 匹配企业 1,240 家 · 0 积压</div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm text-on-surface-variant">微信企业已读回执率</span>
+              <span class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 18px;">mark_email_read</span>
+              </span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="font-display text-headline-lg text-on-surface tabular-nums">91.2%</span>
+              <span class="text-label-sm text-tertiary">+3.4% 较上周</span>
+            </div>
+            <div class="mt-1.5 text-label-sm text-on-surface-variant">公众号「石嘴山惠企通」模板消息</div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm text-on-surface-variant">MaxKB 今日问答解决率</span>
+              <span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 18px;">psychology</span>
+              </span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="font-display text-headline-lg text-on-surface tabular-nums">96.8%</span>
+              <span class="text-label-sm text-on-surface-variant">转人工 4 单</span>
+            </div>
+            <div class="mt-1.5 text-label-sm text-on-surface-variant">政策知识库 482 篇 · 向量索引已同步</div>
+          </div>
+        </section>
+
+        <!-- Main 12-Col Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left 8 Cols: Flowable 7.x Approval Queue -->
+          <section id="flowable-queue" class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface flex items-center gap-2">
+                  <span>Flowable 7.x 审批待办队列</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm">BPMN 2.0 引擎</span>
+                </h2>
+                <p class="text-label-sm text-on-surface-variant mt-0.5">支持跨部门并联复核、企业培育梯度入库及服务商遴选在线签批</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="审批分类筛选">
+                <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-full bg-primary text-on-primary text-label-sm transition-colors duration-state-change">全部待办 (6)</button>
+                <button type="button" data-filter="policy" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-label-sm transition-colors duration-state-change">政策申报复核 (3)</button>
+                <button type="button" data-filter="cultivation" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-label-sm transition-colors duration-state-change">企业培育入库 (2)</button>
+                <button type="button" data-filter="provider" class="filter-tab px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-label-sm transition-colors duration-state-change">服务商遴选 (1)</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant text-label-sm text-on-surface-variant">
+                    <th class="py-3 px-4 font-medium">流程单号 / 事项名称</th>
+                    <th class="py-3 px-4 font-medium">申请企业 / 所属园区</th>
+                    <th class="py-3 px-4 font-medium">当前节点</th>
+                    <th class="py-3 px-4 font-medium">提交时间</th>
+                    <th class="py-3 px-4 font-medium">状态</th>
+                    <th class="py-3 px-4 font-medium text-right">签批操作</th>
+                  </tr>
+                </thead>
+                <tbody id="approval-tbody" class="divide-y divide-outline-variant text-body-md">
+                  <tr class="approval-row hover:bg-surface-container-low/60 transition-colors" data-category="policy">
+                    <td class="py-3.5 px-4">
+                      <div class="font-mono text-mono-sm text-primary">FLW-20261222-041</div>
+                      <div class="text-label-lg text-on-surface mt-0.5">2026年工业企业超低排放改造专项资金</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <div class="text-on-surface font-medium">宁夏晟晏实业集团有限公司</div>
+                      <div class="text-label-sm text-on-surface-variant">大武口区工业园区</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant">市工信局处室复核</td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant tabular-nums">12-22 14:20</td>
+                    <td class="py-3.5 px-4 status-cell">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">待审核</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right action-cell whitespace-nowrap">
+                      <button type="button" onclick="handleApproval(this, &#39;approved&#39;)" class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm mr-1.5">通过</button>
+                      <button type="button" onclick="handleApproval(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-error-container hover:text-on-error-container text-label-sm">退回</button>
+                    </td>
+                  </tr>
+
+                  <tr class="approval-row hover:bg-surface-container-low/60 transition-colors" data-category="cultivation">
+                    <td class="py-3.5 px-4">
+                      <div class="font-mono text-mono-sm text-primary">FLW-20261222-039</div>
+                      <div class="text-label-lg text-on-surface mt-0.5">自治区专精特新“小巨人”梯度培育入库</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <div class="text-on-surface font-medium">石嘴山碳基新材料科技有限公司</div>
+                      <div class="text-label-sm text-on-surface-variant">石嘴山高新区</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant">高新区管委会初审通过</td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant tabular-nums">12-22 11:05</td>
+                    <td class="py-3.5 px-4 status-cell">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">待审核</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right action-cell whitespace-nowrap">
+                      <button type="button" onclick="handleApproval(this, &#39;approved&#39;)" class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm mr-1.5">通过</button>
+                      <button type="button" onclick="handleApproval(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-error-container hover:text-on-error-container text-label-sm">退回</button>
+                    </td>
+                  </tr>
+
+                  <tr class="approval-row hover:bg-surface-container-low/60 transition-colors" data-category="policy">
+                    <td class="py-3.5 px-4">
+                      <div class="font-mono text-mono-sm text-primary">FLW-20261222-035</div>
+                      <div class="text-label-lg text-on-surface mt-0.5">制造业“智改数转”诊断服务补贴申报</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <div class="text-on-surface font-medium">宁夏维尔铸造有限责任公司</div>
+                      <div class="text-label-sm text-on-surface-variant">石嘴山高新区</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant">专家评审意见核验</td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant tabular-nums">12-22 09:48</td>
+                    <td class="py-3.5 px-4 status-cell">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">待审核</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right action-cell whitespace-nowrap">
+                      <button type="button" onclick="handleApproval(this, &#39;approved&#39;)" class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm mr-1.5">通过</button>
+                      <button type="button" onclick="handleApproval(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-error-container hover:text-on-error-container text-label-sm">退回</button>
+                    </td>
+                  </tr>
+
+                  <tr class="approval-row hover:bg-surface-container-low/60 transition-colors" data-category="provider">
+                    <td class="py-3.5 px-4">
+                      <div class="font-mono text-mono-sm text-primary">FLW-20261221-118</div>
+                      <div class="text-label-lg text-on-surface mt-0.5">数字化转型服务商资源池入驻遴选</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <div class="text-on-surface font-medium">宁夏云智工业互联网有限公司</div>
+                      <div class="text-label-sm text-on-surface-variant">平罗县精细化工园</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant">资质与案例公示前核定</td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant tabular-nums">12-21 17:32</td>
+                    <td class="py-3.5 px-4 status-cell">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">待审核</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right action-cell whitespace-nowrap">
+                      <button type="button" onclick="handleApproval(this, &#39;approved&#39;)" class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm mr-1.5">通过</button>
+                      <button type="button" onclick="handleApproval(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-error-container hover:text-on-error-container text-label-sm">退回</button>
+                    </td>
+                  </tr>
+
+                  <tr class="approval-row hover:bg-surface-container-low/60 transition-colors" data-category="cultivation">
+                    <td class="py-3.5 px-4">
+                      <div class="font-mono text-mono-sm text-primary">FLW-20261221-112</div>
+                      <div class="text-label-lg text-on-surface mt-0.5">市级绿色工厂梯度培育认定申请</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <div class="text-on-surface font-medium">宁夏大地循环发展股份有限公司</div>
+                      <div class="text-label-sm text-on-surface-variant">平罗工业园区</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant">节能评估报告复核</td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant tabular-nums">12-21 15:10</td>
+                    <td class="py-3.5 px-4 status-cell">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">待审核</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right action-cell whitespace-nowrap">
+                      <button type="button" onclick="handleApproval(this, &#39;approved&#39;)" class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm mr-1.5">通过</button>
+                      <button type="button" onclick="handleApproval(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-error-container hover:text-on-error-container text-label-sm">退回</button>
+                    </td>
+                  </tr>
+
+                  <tr class="approval-row hover:bg-surface-container-low/60 transition-colors" data-category="policy">
+                    <td class="py-3.5 px-4">
+                      <div class="font-mono text-mono-sm text-primary">FLW-20261221-104</div>
+                      <div class="text-label-lg text-on-surface mt-0.5">2026年稳岗返还“免申即享”资金拨付复核</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <div class="text-on-surface font-medium">石嘴山恒力金属制品有限公司</div>
+                      <div class="text-label-sm text-on-surface-variant">惠农区经开区</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant">人社与工信数据比对</td>
+                    <td class="py-3.5 px-4 text-label-sm text-on-surface-variant tabular-nums">12-21 10:25</td>
+                    <td class="py-3.5 px-4 status-cell">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">待审核</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right action-cell whitespace-nowrap">
+                      <button type="button" onclick="handleApproval(this, &#39;approved&#39;)" class="px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm mr-1.5">通过</button>
+                      <button type="button" onclick="handleApproval(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-error-container hover:text-on-error-container text-label-sm">退回</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right 4 Cols: Policy Publish & WeChat Smart Push Monitor -->
+          <section id="push-monitor" class="xl:col-span-4 space-y-4">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface">智能推送引擎监控</h2>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">运行健康</span>
+              </div>
+              <p class="text-label-sm text-on-surface-variant mt-1">实时监测 RabbitMQ 推送队列与 Elasticsearch 8.x 政策匹配</p>
+
+              <div class="mt-4 space-y-2.5">
+                <div class="flex items-center justify-between p-2.5 rounded bg-surface-container-low">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 18px;">hub</span>
+                    <span class="text-label-lg text-on-surface">RabbitMQ 微信模板队列</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-success-container bg-success-container px-2 py-0.5 rounded">积压 0</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded bg-surface-container-low">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-tertiary" style="font-size: 18px;">manage_search</span>
+                    <span class="text-label-lg text-on-surface">ES 8.x 企业画像匹配</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-primary-container bg-primary-container px-2 py-0.5 rounded tabular-nums">94 ms</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded bg-surface-container-low">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-on-secondary-container" style="font-size: 18px;">sync</span>
+                    <span class="text-label-lg text-on-surface">门户 &amp; 小程序双端索引</span>
+                  </div>
+                  <span class="text-label-sm text-on-surface-variant">已同步 · 15:40</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-headline text-title-md text-on-surface">最近推送批次</h3>
+                <a href="../mobile-wechat-push/WeChatPolicyPush.html" class="text-label-sm text-primary hover:underline">预览微信端</a>
+              </div>
+              <div id="push-batch-list" class="space-y-3">
+                <div class="p-3 rounded border border-outline-variant bg-surface-container-low/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-label-sm">市工信局</span>
+                    <span class="text-label-sm text-on-surface-variant tabular-nums">今日 14:00</span>
+                  </div>
+                  <div class="mt-1.5 text-label-lg text-on-surface">《石嘴山市工业企业智改数转专项资金实施细则》</div>
+                  <div class="mt-2 flex items-center justify-between text-label-sm text-on-surface-variant tabular-nums">
+                    <span>匹配 328 家</span>
+                    <span>送达 326 家</span>
+                    <span class="text-tertiary font-medium">已读 91.4%</span>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded border border-outline-variant bg-surface-container-low/60">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container text-label-sm">市科技局</span>
+                    <span class="text-label-sm text-on-surface-variant tabular-nums">昨日 16:30</span>
+                  </div>
+                  <div class="mt-1.5 text-label-lg text-on-surface">《2026年自治区高新技术企业研发后补助指南》</div>
+                  <div class="mt-2 flex items-center justify-between text-label-sm text-on-surface-variant tabular-nums">
+                    <span>匹配 186 家</span>
+                    <span>送达 186 家</span>
+                    <span class="text-tertiary font-medium">已读 94.1%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Row: MaxKB AI Support + KingbaseES Audit Logs -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- MaxKB AI Operations -->
+          <section id="maxkb-ops" class="xl:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">MaxKB 智能客服与人工转接队列</h2>
+                <p class="text-label-sm text-on-surface-variant mt-0.5">AI 问答自动拦截 96.8% 常规咨询，复杂口径一键转接政务坐席</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-label-sm tabular-nums">2 单待人工接入</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded border border-outline-variant bg-surface-container-low/50 flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm shrink-0 whitespace-nowrap">人工转接</span>
+                    <span class="text-label-lg text-on-surface truncate">宁夏晟晏实业 · 技改贷款贴息与高新区叠加口径咨询</span>
+                  </div>
+                  <div class="text-label-sm text-on-surface-variant mt-1">来源：微信小程序 · 等待时长 02:14 · 已附带 MaxKB 上下文摘要</div>
+                </div>
+                <button type="button" onclick="claimTicket(this)" class="px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm shrink-0">一键接入回复</button>
+              </div>
+
+              <div class="p-3.5 rounded border border-outline-variant bg-surface-container-low/50 flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm">人工转接</span>
+                    <span class="text-label-lg text-on-surface truncate">平罗工业园某化工企业 · 碳排放核查材料上传附件校验报错</span>
+                  </div>
+                  <div class="text-label-sm text-on-surface-variant mt-1">来源：Web 门户 · 等待时长 04:08 · 已定位至政策申报第 3 步</div>
+                </div>
+                <button type="button" onclick="claimTicket(this)" class="px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-sm shrink-0">一键接入回复</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- KingbaseES V9 & Level-3 Security Audit Logs -->
+          <section id="audit-logs" class="xl:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">KingbaseES V9 · 等保三级审计日志</h2>
+                <p class="text-label-sm text-on-surface-variant mt-0.5">全量操作不可篡改留痕，每日 02:00 自动执行政务云异地灾备</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container text-label-sm">
+                <span class="material-symbols-outlined" style="font-size: 14px;">lock</span>
+                <span>合规正常</span>
+              </span>
+            </div>
+
+            <div class="divide-y divide-outline-variant border border-outline-variant rounded overflow-hidden text-label-sm">
+              <div class="p-3 bg-surface-container-low/50 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="font-mono text-mono-sm text-primary mr-2 tabular-nums">15:42:10</span>
+                  <span class="text-on-surface">张建国（政府审核员）复核通过 <span class="font-mono">FLW-20261221-098</span></span>
+                </div>
+                <span class="text-on-success-container bg-success-container px-2 py-0.5 rounded shrink-0">已签名归档</span>
+              </div>
+              <div class="p-3 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="font-mono text-mono-sm text-primary mr-2 tabular-nums">15:38:04</span>
+                  <span class="text-on-surface">RabbitMQ 触发政策精准推送批次（328 家企业，微信模板）</span>
+                </div>
+                <span class="text-on-primary-container bg-primary-container px-2 py-0.5 rounded shrink-0">队列完成</span>
+              </div>
+              <div class="p-3 bg-surface-container-low/50 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="font-mono text-mono-sm text-primary mr-2 tabular-nums">15:15:22</span>
+                  <span class="text-on-surface">RBAC 权限校验：系统管理员更新《惠企政策标签词典 v2.4》</span>
+                </div>
+                <span class="text-on-surface-variant bg-surface-container px-2 py-0.5 rounded shrink-0">ES 同步</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Publish Policy & Trigger Smart Push Modal -->
+  <div id="publish-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-4" hidden>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg w-full max-w-lg shadow-xl overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+        <h3 id="modal-title" class="font-headline text-headline-md text-on-surface">发布新政策并触发微信智能推送</h3>
+        <button id="close-publish-modal" type="button" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="publish-form" class="p-5 space-y-4">
+        <div>
+          <label for="policy-title-input" class="block text-label-sm text-on-surface mb-1">政策文件标题</label>
+          <input id="policy-title-input" type="text" required value="《2026年石嘴山市新材料产业技改贴息申报通知》" class="w-full rounded border-outline-variant bg-surface-container-low text-body-md text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="policy-dept-select" class="block text-label-sm text-on-surface mb-1">牵头发布部门</label>
+            <select id="policy-dept-select" class="w-full rounded border-outline-variant bg-surface-container-low text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="市工信局">市工信局</option>
+              <option value="市科技局">市科技局</option>
+              <option value="高新区管委会">高新区管委会</option>
+              <option value="市发改委">市发改委</option>
+            </select>
+          </div>
+          <div>
+            <label for="policy-target-select" class="block text-label-sm text-on-surface mb-1">ES 匹配企业标签</label>
+            <select id="policy-target-select" class="w-full rounded border-outline-variant bg-surface-container-low text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="新材料 + 规上工业">新材料 + 规上工业（约 214 家）</option>
+              <option value="专精特新 + 高新技术">专精特新 + 高新技术（约 168 家）</option>
+              <option value="全量制造业企业">全量制造业企业（约 640 家）</option>
+            </select>
+          </div>
+        </div>
+        <div class="p-3 rounded bg-primary-container/60 text-label-sm text-on-primary-container flex items-start gap-2">
+          <span class="material-symbols-outlined shrink-0" style="font-size: 18px;">info</span>
+          <span>提交后将同步写入政务门户、更新 MaxKB 知识库向量索引，并通过 RabbitMQ 向「石嘴山惠企通」微信公众号发送模板消息。</span>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancel-publish-modal" type="button" class="px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-label-lg text-on-surface-variant hover:bg-surface-container-low">取消</button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-container text-label-lg">确认发布并推送</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-md bg-on-surface text-surface-container-lowest text-label-lg shadow-lg flex items-center gap-2" hidden>
+    <span class="material-symbols-outlined text-success-container" style="font-size: 18px;">check_circle</span>
+    <span id="toast-message">操作成功</span>
+  </div>
+
+  <script>
+    let pendingCount = 18;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 3000);
+    }
+
+    // RBAC Role Switcher
+    const roleNames = {
+      auditor: '政府审核员（市工信局）',
+      editor: '内容与政策管理员',
+      support: '智能客服与坐席人员',
+      sysadmin: '系统与安全合规管理员'
+    };
+    document.getElementById('role-switcher').addEventListener('change', (e) => {
+      const label = roleNames[e.target.value] || roleNames.auditor;
+      document.getElementById('role-banner-text').textContent = `当前身份：${label}`;
+      showToast(`已切换工作台视角：${label}`);
+    });
+
+    // Flowable Filter Tabs
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach((b) => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.approval-row').forEach((row) => {
+          row.hidden = filter !== 'all' && row.dataset.category !== filter;
+        });
+      });
+    });
+
+    // Live Search
+    document.getElementById('global-search').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.approval-row').forEach((row) => {
+        row.hidden = q !== '' && !row.textContent.toLowerCase().includes(q);
+      });
+    });
+
+    // Approval Actions
+    function handleApproval(btn, outcome) {
+      const row = btn.closest('tr');
+      const statusCell = row.querySelector('.status-cell');
+      const actionCell = row.querySelector('.action-cell');
+      if (outcome === 'approved') {
+        statusCell.innerHTML = '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">已通过</span>';
+        showToast('Flowable 审批通过，已自动流转至下一节点并记录审计日志');
+      } else {
+        statusCell.innerHTML = '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm">已退回</span>';
+        showToast('已退回企业补充材料，微信端已发送补正提醒');
+      }
+      actionCell.innerHTML = '<span class="text-label-sm text-outline">已签批</span>';
+      if (pendingCount > 0) {
+        pendingCount -= 1;
+        document.getElementById('kpi-pending-count').textContent = pendingCount;
+        document.getElementById('sidebar-pending-badge').textContent = pendingCount;
+      }
+    }
+
+    // MaxKB Ticket Claim
+    function claimTicket(btn) {
+      btn.textContent = '已接入对话';
+      btn.disabled = true;
+      btn.className = 'px-3 py-1.5 rounded bg-success-container text-on-success-container text-label-sm shrink-0';
+      showToast('已接入人工坐席对话窗口，企业端已收到接管提示');
+    }
+
+    // Publish Policy Modal
+    const modal = document.getElementById('publish-modal');
+    const openModal = () => { modal.hidden = false; };
+    const closeModal = () => { modal.hidden = true; };
+    document.getElementById('open-publish-modal').addEventListener('click', openModal);
+    document.getElementById('close-publish-modal').addEventListener('click', closeModal);
+    document.getElementById('cancel-publish-modal').addEventListener('click', closeModal);
+    document.getElementById('publish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('policy-title-input').value.trim();
+      const dept = document.getElementById('policy-dept-select').value;
+      const list = document.getElementById('push-batch-list');
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded border border-primary bg-primary-container/30';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-label-sm">${dept}</span>
+          <span class="text-label-sm text-on-surface-variant tabular-nums">刚刚</span>
+        </div>
+        <div class="mt-1.5 text-label-lg text-on-surface">${title}</div>
+        <div class="mt-2 flex items-center justify-between text-label-sm text-on-surface-variant tabular-nums">
+          <span>匹配 214 家</span>
+          <span>RabbitMQ 推送中</span>
+          <span class="text-primary font-medium">已入队</span>
+        </div>
+      `;
+      list.prepend(card);
+      closeModal();
+      showToast('政策已发布并触发 RabbitMQ 微信精准推送队列');
+    });
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>石嘴山惠企通 · 智能客服</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- WeChat Mini-Program Top Header -->
+  <header class="sticky top-0 z-30 bg-primary text-on-primary px-gutter-md py-gutter-sm shadow-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full bg-on-primary/15 inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        </span>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-md text-on-primary">石智办 · 智能客服</h1>
+          <span class="font-label text-label-sm text-primary-container">政务云私有化 MaxKB 知识库</span>
+        </div>
+      </div>
+
+      <!-- WeChat Capsule Control -->
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-on-primary/15 border border-on-primary/25">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+        <span class="text-on-primary/40" aria-hidden="true">|</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">radio_button_checked</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 px-gutter-md py-gutter-md pb-36 flex flex-col gap-gutter-md">
+    <!-- Service Status Banner -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm shadow-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-success inline-block shrink-0" aria-hidden="true"></span>
+        <span class="font-label text-label-sm text-on-surface">AI 助手 7×24 在线 · 宁夏恒力新材料科技</span>
+      </div>
+      <button type="button" id="human-agent-btn" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">转人工坐席</button>
+    </section>
+
+    <!-- Quick Question Chips -->
+    <section aria-label="高频问题快捷提问" class="flex flex-wrap gap-gutter-xs">
+      <button type="button" class="quick-q px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary hover:bg-primary-container">专精特新奖补条件？</button>
+      <button type="button" class="quick-q px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary hover:bg-primary-container">如何预约专家入企诊断？</button>
+      <button type="button" class="quick-q px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary hover:bg-primary-container">免申即享怎么确认收款？</button>
+    </section>
+
+    <!-- Chat Thread -->
+    <section id="chat-thread" class="flex flex-col gap-gutter-md">
+      <!-- AI Message 1 -->
+      <div class="flex items-start gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        </span>
+        <div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-primary">石智办 AI</span>
+          <p class="font-body text-body-md text-on-surface">您好！已为您同步贵司画像（宁夏恒力新材料科技 · 专精特新培育企业）。当前有 2 项高匹配惠企政策即将截止，请问想了解哪一项的申报条件？</p>
+        </div>
+      </div>
+
+      <!-- User Message 1 -->
+      <div class="flex justify-end">
+        <div class="max-w-[82%] bg-primary text-on-primary rounded-md px-gutter-md py-gutter-sm shadow-sm">
+          <p class="font-body text-body-md">我们申报自治区数字化车间，对设备联网率有什么具体要求？</p>
+        </div>
+      </div>
+
+      <!-- AI Message 2 (With Citation & Action) -->
+      <div class="flex items-start gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        </span>
+        <div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-primary">石智办 AI · 专家知识库解答</span>
+            <span class="px-gutter-xs py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap">已核验口径</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface">核心生产设备联网率需达到 <strong class="text-primary">80% 以上</strong>（以在用主设备台账为基数），并实现关键工艺参数自动采集与生产状态实时监控。</p>
+          <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">依据文件：《石嘴山市推进制造业数字化转型实施方案》</span>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <a href="../gov-portal-digital/DigitalTransformation.html" class="font-label text-label-sm text-primary hover:underline">先做数字化水平自测 &gt;</a>
+              <a href="../gov-portal-expert/ExpertBooking.html" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">预约专家入企</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Chat Input Bar (above bottom tab bar) -->
+  <form id="chat-input-form" class="fixed bottom-14 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+    <label for="chat-input" class="sr-only">输入您的问题</label>
+    <input id="chat-input" type="text" placeholder="输入政策名称或办事问题..." class="flex-1 rounded-full border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+    <button type="submit" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap">发送</button>
+  </form>
+
+  <!-- Fixed Bottom WeChat Mini-Program Tab Bar -->
+  <nav aria-label="小程序底部导航" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+    <a href="../mobile-wechat-push/WeChatPolicyPush.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+      <span class="font-label text-label-sm">推送消息</span>
+    </a>
+    <a href="../mobile-wechat-service/WeChatServiceHall.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+      <span class="font-label text-label-sm">服务大厅</span>
+    </a>
+    <a href="../mobile-wechat-ai/WeChatSmartService.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span class="font-label text-label-sm">智能客服</span>
+    </a>
+    <a href="../mobile-wechat-enterprise/WeChatMyEnterprise.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">business</span>
+      <span class="font-label text-label-sm">我的企业</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var thread = document.getElementById('chat-thread');
+      var input = document.getElementById('chat-input');
+
+      function appendExchange(q) {
+        var u = document.createElement('div');
+        u.className = 'flex justify-end';
+        u.innerHTML = '<div class="max-w-[82%] bg-primary text-on-primary rounded-md px-gutter-md py-gutter-sm shadow-sm"><p class="font-body text-body-md"></p></div>';
+        u.querySelector('p').textContent = q;
+        thread.appendChild(u);
+
+        var a = document.createElement('div');
+        a.className = 'flex items-start gap-gutter-sm';
+        a.innerHTML = '<span class="w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span></span><div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-primary">石智办 AI</span><p class="font-body text-body-md text-on-surface">已为您检索《石嘴山惠企政策知识库》：贵司符合该项政策的初步申报条件，可在“我的企业”中一键核验画像后提交材料，或点击上方“转人工坐席”由工信局专员跟进。</p></div>';
+        thread.appendChild(a);
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      }
+
+      document.getElementById('chat-input-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = input.value.trim();
+        if (!val) return;
+        input.value = '';
+        appendExchange(val);
+      });
+
+      document.querySelectorAll('.quick-q').forEach(function (btn) {
+        btn.addEventListener('click', function () { appendExchange(btn.textContent); });
+      });
+
+      document.getElementById('human-agent-btn').addEventListener('click', function () {
+        this.textContent = '已接入人工专员';
+        this.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap';
+      });
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专家智库与在线预约 — 石嘴山智慧服务门户</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134E8E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#003060',
+        'secondary': '#B56100',
+        'on-secondary': '#060606',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#6E3900',
+        'tertiary': '#0F6E5D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E6F4F1',
+        'on-tertiary-container': '#063B31',
+        'surface': '#F7F9FC',
+        'on-surface': '#191C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F9',
+        'surface-container': '#E7ECF4',
+        'surface-container-high': '#DEE4EE',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#D5DCE6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility & Brand Header (Shell Parity) -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="../gov-portal-home/ShizuishanPortalHome.html" class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">石嘴山市工业和信息化局 · 一体化惠企服务平台</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">石嘴山智慧服务门户</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs pl-gutter-md border-l border-outline-variant">
+          <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">站点切换</span>
+          <label for="site-switcher" class="sr-only">选择行政区或园区站点</label>
+          <select id="site-switcher" class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-primary focus:border-primary focus:ring-0">
+            <option value="shizuishan">石嘴山市</option>
+            <option value="dawukou">大武口区</option>
+            <option value="huinong">惠农区</option>
+            <option value="pingluo">平罗县</option>
+            <option value="gaoxinqu">石嘴山高新区</option>
+            <option value="jingkaiqu">石嘴山经开区</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">宁夏政务服务网 · 石嘴山分厅</span>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-sm">政务云私有化部署</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">宁夏恒力新材料科技</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">企业中心</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../gov-portal-auth/UnifiedAuth.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">切换角色</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="../admin-workbench/AdminWorkbench.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">运营后台</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Primary Navigation Bar (专家智库 Active) -->
+    <nav aria-label="主导航" class="bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-md overflow-x-auto">
+        <ul class="flex items-center gap-gutter-xs">
+          <li>
+            <a href="../gov-portal-home/ShizuishanPortalHome.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">首页</a>
+          </li>
+          <li>
+            <a href="../gov-portal-policy/PolicyMatchDetail.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">政策服务</a>
+          </li>
+          <li>
+            <a href="../gov-portal-enterprise/EnterpriseWorkbench.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">企业服务</a>
+          </li>
+          <li>
+            <a href="../gov-portal-supply/SupplyDemandHall.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">供需对接</a>
+          </li>
+          <li>
+            <a href="../gov-portal-digital/DigitalTransformation.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">智改数转</a>
+          </li>
+          <li>
+            <a href="#expert-booking" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md bg-primary text-on-primary font-title text-title-md whitespace-nowrap">专家智库</a>
+          </li>
+          <li>
+            <a href="../gov-portal-notice/PublicNotices.html" data-design-text-token="title-md" class="inline-flex items-center px-gutter-lg py-gutter-md text-on-surface hover:bg-surface-container-low hover:text-primary font-title text-title-md whitespace-nowrap transition-colors duration-state-change">公示公告</a>
+          </li>
+          <li>
+            <a href="../gov-portal-interact/GovInteractCenter.html" data-design-text-token="title-md" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md text-primary hover:bg-primary-container font-title text-title-md whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="title-md">政企互动&amp;智能客服</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Subpage Hero Banner -->
+  <section aria-label="专家智库预约横幅" class="relative w-full overflow-hidden bg-primary-container border-b border-outline-variant">
+    <img src="../../images/supply_hall_banner.jpg" alt="专家智库与在线预约服务" class="w-full h-40 object-cover object-center opacity-50">
+    <div class="absolute inset-0 flex items-center">
+      <div class="max-w-7xl w-full mx-auto px-page-margin flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary-container">专家智库 · 我要预约</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container">石嘴山市工信局特聘技术研发、智改数转、财税合规专家，支持线上视频问诊与入企现场诊断预约</p>
+        </div>
+        <span data-design-text-token="label-lg" class="px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest text-primary font-label text-label-lg tabular-nums shrink-0">当前入库特聘专家 48 位</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="expert-booking" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Blue Filter & Search Bar -->
+    <section aria-label="专家领域筛选" class="bg-primary text-on-primary rounded-md px-gutter-lg py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md shadow-sm">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="专家领域">
+        <button type="button" role="tab" aria-selected="true" data-exp-filter="all" class="exp-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-lg transition-colors">
+          <span data-design-text-token="label-lg">全部专家</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-exp-filter="tech" class="exp-filter-btn px-gutter-md py-gutter-xs rounded-full text-on-primary hover:bg-on-primary/15 font-label text-label-lg transition-colors">
+          <span data-design-text-token="label-lg">新材料/工艺技术</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-exp-filter="digital" class="exp-filter-btn px-gutter-md py-gutter-xs rounded-full text-on-primary hover:bg-on-primary/15 font-label text-label-lg transition-colors">
+          <span data-design-text-token="label-lg">智改数转</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-exp-filter="finance" class="exp-filter-btn px-gutter-md py-gutter-xs rounded-full text-on-primary hover:bg-on-primary/15 font-label text-label-lg transition-colors">
+          <span data-design-text-token="label-lg">财税与政策申报</span>
+        </button>
+      </div>
+
+      <form id="exp-search-form" class="bg-surface-container-lowest rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-sm w-full md:w-80">
+        <label for="exp-search-input" class="sr-only">搜索专家姓名或擅长领域</label>
+        <input id="exp-search-input" type="text" placeholder="输入专家姓名、机构或擅长领域" class="flex-1 border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <button type="submit" class="inline-flex items-center gap-gutter-xs text-primary font-label text-label-lg hover:opacity-80 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          <span data-design-text-token="label-lg">搜索</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 2-Column Workspace: Left Expert List (7 cols) / Right Booking Form (5 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left Column: Expert Cards -->
+      <section aria-label="专家列表" class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <!-- Expert 1 -->
+        <article data-exp-card data-domain="tech" data-name="王建华" data-role="新材料与工业技改首席专家 · 宁夏大学材料学院教授" class="bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-lg shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md">
+            <img src="../../images/expert_wang.jpg" alt="王建华教授" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">王建华 教授</h2>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">新材料/工艺技术</span>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">宁夏大学材料与新能源学院 · 市工信局特聘技改专家</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">擅长碳化硅、锂电正负极材料烧结工艺优化及节能降碳技改方案评审。</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">已服务企业 42 家 · 满意度 99%</span>
+            </div>
+          </div>
+          <button type="button" data-select-expert="王建华 教授" data-select-title="新材料与工业技改首席专家" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 shrink-0">
+            <span data-design-text-token="label-lg">已选预约</span>
+          </button>
+        </article>
+
+        <!-- Expert 2 -->
+        <article data-exp-card data-domain="digital" data-name="赵明远" data-role="制造业智改数转诊断组长 · 工业互联网高级架构师" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg hover:border-primary transition-colors">
+          <div class="flex items-start gap-gutter-md">
+            <img src="../../images/expert_zhao.jpg" alt="赵明远高级架构师" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">赵明远 高级架构师</h2>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">智改数转</span>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">自治区制造业数字化转型专家组 · 石嘴山分站组长</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">专注离散/流程制造 MES 轻量化部署、“小快轻准”产品选型与智能工厂诊断。</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">已服务企业 68 家 · 满意度 98%</span>
+            </div>
+          </div>
+          <button type="button" data-select-expert="赵明远 高级架构师" data-select-title="制造业智改数转诊断组长" class="px-gutter-md py-gutter-sm rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors shrink-0">
+            <span data-design-text-token="label-lg">选择预约</span>
+          </button>
+        </article>
+
+        <!-- Expert 3 -->
+        <article data-exp-card data-domain="finance" data-name="李敏" data-role="专精特新政策与财税合规顾问 · 注册会计师" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg hover:border-primary transition-colors">
+          <div class="flex items-start gap-gutter-md">
+            <img src="../../images/expert_li.jpg" alt="李敏注册会计师" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">李敏 注册会计师</h2>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">财税与政策申报</span>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">宁夏瑞华会计师事务所合伙人 · 高企及专精特新评审专家</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">擅长研发费用加计扣除归集、专精特新“小巨人”财务指标辅导与专项审计规范。</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">已服务企业 95 家 · 满意度 99%</span>
+            </div>
+          </div>
+          <button type="button" data-select-expert="李敏 注册会计师" data-select-title="专精特新政策与财税合规顾问" class="px-gutter-md py-gutter-sm rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors shrink-0">
+            <span data-design-text-token="label-lg">选择预约</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Right Column: Booking Form -->
+      <section aria-label="专家在线预约单" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">event_available</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">专家辅导预约单</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">公益免费问诊</span>
+        </div>
+
+        <!-- Selected Expert Summary -->
+        <div class="bg-primary-container rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">当前预约专家</span>
+          <span id="selected-expert-name" data-design-text-token="title-md" class="font-title text-title-md text-primary">王建华 教授</span>
+          <span id="selected-expert-title" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">新材料与工业技改首席专家</span>
+        </div>
+
+        <form id="booking-form" class="flex flex-col gap-gutter-md">
+          <!-- Consultation Mode -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">咨询方式</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" data-mode-btn="online" class="mode-btn py-gutter-sm px-gutter-md rounded border-2 border-primary bg-primary-container text-on-primary-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">线上视频问诊</span>
+              </button>
+              <button type="button" data-mode-btn="onsite" class="mode-btn py-gutter-sm px-gutter-md rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+                <span data-design-text-token="label-lg">入企现场诊断</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Time Slot Picker -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">可预约时段</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" data-slot-btn class="slot-btn py-gutter-sm px-gutter-sm rounded border-2 border-primary bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">12-23 周三 09:30</span>
+              </button>
+              <button type="button" data-slot-btn class="slot-btn py-gutter-sm px-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low tabular-nums">
+                <span data-design-text-token="label-sm">12-23 周三 14:30</span>
+              </button>
+              <button type="button" data-slot-btn class="slot-btn py-gutter-sm px-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low tabular-nums">
+                <span data-design-text-token="label-sm">12-24 周四 09:30</span>
+              </button>
+              <button type="button" data-slot-btn class="slot-btn py-gutter-sm px-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low tabular-nums">
+                <span data-design-text-token="label-sm">12-24 周四 15:00</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="book-contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">企业联系人</label>
+              <input id="book-contact" type="text" value="张建国" class="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="book-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">联系电话</label>
+              <input id="book-phone" type="tel" value="13895208812" class="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0 tabular-nums">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="book-topic" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">拟咨询问题简述</label>
+            <textarea id="book-topic" rows="3" placeholder="例如：碳化硅微粉高温烧结窑炉余热回收技改可行性评估..." class="bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">确认提交专家预约</span>
+          </button>
+        </form>
+
+        <!-- Booking Receipt -->
+        <div id="booking-receipt" hidden class="bg-success-container text-on-success-container rounded-md p-gutter-md flex flex-col gap-gutter-xs border border-success">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">预约申请已受理！</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md tabular-nums">预约单号：EXP-2026-1222-041 · 专家确认后将通过「石嘴山惠企通」公众号推送会议链接与日程提醒。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Government Footer (Shell Parity) -->
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+      <div class="md:col-span-3 flex items-center gap-gutter-md bg-on-primary/10 rounded-md p-gutter-md">
+        <span class="w-14 h-14 rounded bg-surface-container-lowest text-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-display-lg" aria-hidden="true">qr_code_2</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">石嘴山惠企通</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">扫码关注接收推送</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary tabular-nums">联系电话：0952-2218600</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">地址：石嘴山市大武口区新区行政中心</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">主办单位：石嘴山市工业和信息化局</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">政府网站标识码：6402000037</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container tabular-nums">ICP备案号：宁ICP备2026001289号</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container tabular-nums">总访问人数：1,447,504次</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">政府网站找错</span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">适老化无障碍</span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest text-primary font-label text-label-sm">IPv6 支持</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Right-Edge Fixed Vertical Quick Toolbar (Shell Parity) -->
+  <aside aria-label="快捷服务悬浮栏" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col bg-primary text-on-primary rounded-l-md shadow-lg overflow-hidden border border-on-primary/20">
+    <button type="button" id="dock-ai-btn" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs bg-secondary-container text-on-secondary-container hover:opacity-90 transition-opacity">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">石智办</span>
+    </button>
+    <a href="../gov-portal-home/ShizuishanPortalHome.html#service-zone" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs border-t border-on-primary/15 hover:bg-on-primary-container transition-colors">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">我要查</span>
+    </a>
+    <a href="../gov-portal-policy/PolicyMatchDetail.html" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs border-t border-on-primary/15 hover:bg-on-primary-container transition-colors">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">我要办</span>
+    </a>
+    <a href="../gov-portal-home/ShizuishanPortalHome.html#map-service" class="px-gutter-sm py-gutter-sm flex flex-col items-center gap-gutter-xs border-t border-on-primary/15 hover:bg-on-primary-container transition-colors">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">rate_review</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">我要评</span>
+    </a>
+  </aside>
+
+  <script>
+    (function () {
+      var filterBtns = document.querySelectorAll('.exp-filter-btn');
+      var cards = document.querySelectorAll('[data-exp-card]');
+      var searchInput = document.getElementById('exp-search-input');
+      var searchForm = document.getElementById('exp-search-form');
+      var activeDomain = 'all';
+
+      function applyFilter() {
+        var q = searchInput.value.trim();
+        cards.forEach(function (card) {
+          var dom = card.getAttribute('data-domain');
+          var matchDom = activeDomain === 'all' || dom === activeDomain;
+          var matchQ = q === '' || card.textContent.indexOf(q) !== -1;
+          card.hidden = !(matchDom && matchQ);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeDomain = btn.getAttribute('data-exp-filter');
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-surface-container-lowest', 'text-primary');
+            b.classList.add('text-on-primary');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('bg-surface-container-lowest', 'text-primary');
+          btn.classList.remove('text-on-primary');
+          applyFilter();
+        });
+      });
+
+      searchForm.addEventListener('submit', function (e) { e.preventDefault(); applyFilter(); });
+      searchInput.addEventListener('input', applyFilter);
+
+      // Select Expert
+      var selectedName = document.getElementById('selected-expert-name');
+      var selectedTitle = document.getElementById('selected-expert-title');
+      var selectBtns = document.querySelectorAll('[data-select-expert]');
+
+      selectBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedName.textContent = btn.getAttribute('data-select-expert');
+          selectedTitle.textContent = btn.getAttribute('data-select-title');
+          selectBtns.forEach(function (b) {
+            var card = b.closest('[data-exp-card]');
+            card.classList.remove('border-2', 'border-primary');
+            card.classList.add('border', 'border-outline-variant');
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('border', 'border-primary', 'text-primary');
+            b.querySelector('span').textContent = '选择预约';
+          });
+          var activeCard = btn.closest('[data-exp-card]');
+          activeCard.classList.add('border-2', 'border-primary');
+          activeCard.classList.remove('border', 'border-outline-variant');
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('border', 'text-primary');
+          btn.querySelector('span').textContent = '已选预约';
+        });
+      });
+
+      // Mode & Slot Toggle
+      var modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modeBtns.forEach(function (b) {
+            b.classList.remove('border-2', 'border-primary', 'bg-primary-container', 'text-on-primary-container');
+            b.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+          });
+          btn.classList.add('border-2', 'border-primary', 'bg-primary-container', 'text-on-primary-container');
+          btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        });
+      });
+
+      var slotBtns = document.querySelectorAll('.slot-btn');
+      slotBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          slotBtns.forEach(function (b) {
+            b.classList.remove('border-2', 'border-primary', 'bg-primary-container', 'text-on-primary-container');
+            b.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+          });
+          btn.classList.add('border-2', 'border-primary', 'bg-primary-container', 'text-on-primary-container');
+          btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+        });
+      });
+
+      // Submit Booking
+      document.getElementById('booking-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('booking-receipt').hidden = false;
+      });
+    })();
+  </script>
+
+
+
+<script src="../../demo-shell.js" defer></script>
+</body></html>
